@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>模拟市民4 初始NPC图鉴</title>
-<meta name="claude:search" content="模拟市民4存档里的初始NPC图鉴网站。按世界和家庭浏览所有预设模拟市民，附英文名和维基照片，可搜索中英文姓名、家庭和特征，点开每位模拟市民查看年龄、性别、特征与家人关系。蓝色界面配绿色钻石标志，风格类似游戏里的家庭管理界面。">
+<title>初始NPC图鉴</title>
+<meta name="claude:search" content="模拟市民4存档里的初始NPC图鉴网站，有按家庭浏览、族谱图和信息表三种视图。按世界和家庭浏览所有预设模拟市民，附英文名和维基照片，可搜索中英文姓名、家庭和特征，点开每位模拟市民查看年龄、性别、特征与家人关系。白色界面配绿色钻石标志，风格类似游戏里的家庭管理界面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#0c1424);--card:light-dark(#fff,#16213a);--ink:light-dark(#14213d,#e6ecf8);--mut:light-dark(#5b6b88,#98a6c2);--line:light-dark(#d9e2f1,#26344f);--blue:#1747a6;--deep:#0d2e73;--gr:#3cc34a;--grd:light-dark(#1f8f2c,#6fe07a);--chip:light-dark(#e7eefb,#1e2c4a)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f1,#131713);--card:light-dark(#fff,#1b201c);--ink:light-dark(#1d2420,#e8ece6);--mut:light-dark(#66706a,#a1aaa3);--line:light-dark(#e1e5dd,#2c332d);--blue:light-dark(#1e7a34,#86e08f);--on:light-dark(#fff,#0f1a11);--gr:#3cc34a;--grd:light-dark(#1f8f2c,#6fe07a);--chip:light-dark(#eef1ea,#252b26)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
@@ -20,34 +20,32 @@ button,input,select{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-header{background:linear-gradient(160deg,var(--deep),var(--blue) 70%,#2a6be0);color:#fff;overflow:hidden}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:44px 20px 36px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 12px;font-weight:900}
-.lede{font-size:17px;max-width:34em;opacity:.92;margin:0 0 22px}
-.stats{display:flex;flex-wrap:wrap;gap:28px}
-.stats b{display:block;font-size:38px;line-height:1;font-weight:900;color:#8ff29a}
-.stats span{font-size:14px;opacity:.85}
-.gem{justify-self:center;width:min(260px,70%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:bob 4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-12px)}}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.gem{display:none}}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:22px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.gem{width:30px;height:auto;flex:none}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0;font-weight:900}
+h1 small{display:block;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-left:auto}
+.stats div{display:flex;align-items:baseline;gap:4px}
+.stats b{font-size:26px;line-height:1;font-weight:900;color:var(--grd)}
+.stats span{font-size:14px;color:var(--mut)}
 </style>
 <header>
   <div class="wrap hero">
-    <div>
-      <h1>初始NPC图鉴</h1>
-      <p class="lede">这个存档里保存的全部预设模拟市民，按世界和家庭整理。点开任意一位模拟市民，可以看到年龄、特征和家人。</p>
-      <div class="stats"><div><b id="nSims">…</b><span>位模拟市民</span></div><div><b id="nHH">…</b><span>户家庭</span></div><div><b id="nW">…</b><span>个世界</span></div></div>
+    <div class="brand">
+      <svg class="gem" viewBox="0 0 80 132" aria-hidden="true">
+        <polygon points="40,0 6,54 33,62" fill="#b6f28f"/><polygon points="40,0 33,62 74,54" fill="#5fd34a"/>
+        <polygon points="6,54 33,62 40,132" fill="#47bf37"/><polygon points="33,62 74,54 40,132" fill="#25902a"/>
+      </svg>
+      <h1><small>模拟市民4</small>初始NPC图鉴</h1>
     </div>
-    <svg class="gem" viewBox="0 0 200 300" aria-hidden="true">
-      <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#9df5a5"/><stop offset="1" stop-color="#1f9a2d"/></linearGradient></defs>
-      <polygon points="100,0 170,110 100,150" fill="#5fdc6b"/><polygon points="100,0 30,110 100,150" fill="#a8f7b0"/>
-      <polygon points="30,110 100,150 100,300" fill="#3cc34a"/><polygon points="170,110 100,150 100,300" fill="#1f8f2c"/>
-    </svg>
+    <div class="stats"><div><b id="nSims">…</b><span>位模拟市民</span></div><div><b id="nHH">…</b><span>户家庭</span></div><div><b id="nW">…</b><span>个世界</span></div></div>
   </div>
 </header>
 
 <style>
-.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(13,46,115,.08)}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px}
 .ctl input[type=search]{flex:1 1 240px;height:44px;padding:0 14px;border:2px solid var(--line);border-radius:22px;background:var(--bg);font-size:16px}
 .ctl select{height:44px;padding:0 12px;border:2px solid var(--line);border-radius:22px;background:var(--bg)}
@@ -56,11 +54,15 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 12px;font-weight:9
 .worlds{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:thin}
 .worlds button{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--chip);cursor:pointer;font-size:14px;white-space:nowrap}
 .worlds button i{font-style:normal;color:var(--mut);margin-left:4px}
-.worlds button[aria-pressed=true]{background:var(--blue);color:#fff}
-.worlds button[aria-pressed=true] i{color:#cfe0ff}
-@media(min-width:1240px){.ctl,.worlds{padding-left:calc((100vw - 1200px)/2);padding-right:calc((100vw - 1200px)/2)}}
+.worlds button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+.worlds button[aria-pressed=true] i{color:inherit;opacity:.75}
+.views{display:flex;gap:6px;padding:12px 20px 0}
+.views button{height:40px;padding:0 18px;border:2px solid var(--line);border-radius:20px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500}
+.views button[aria-selected=true]{background:var(--gr);border-color:var(--gr);color:#06320c}
+@media(min-width:1240px){.views,.ctl,.worlds{padding-left:calc((100vw - 1200px)/2);padding-right:calc((100vw - 1200px)/2)}}
 </style>
 <div class="bar">
+  <div class="views" id="views" role="tablist"><button data-v="families">按家庭浏览</button><button data-v="tree">族谱</button><button data-v="table">信息表</button></div>
   <div class="ctl">
     <input type="search" id="q" placeholder="搜索中英文姓名、家庭、特征或住址" aria-label="搜索">
     <select id="age" aria-label="年龄"><option value="">全部年龄</option><option>老年</option><option>成年</option><option>青年</option><option>青少年</option><option>儿童</option><option>幼儿</option><option>婴儿</option><option>新生儿</option></select>
@@ -75,8 +77,6 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 12px;font-weight:9
 main{padding:28px 0 60px}
 .wsec{margin-bottom:40px;scroll-margin-top:140px}
 .wsec>h2{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:900;color:var(--blue)}
-:root[data-theme=dark] .wsec>h2{color:#8fb4ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wsec>h2{color:#8fb4ff}}
 .wsec>p{margin:0 0 16px;color:var(--mut);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
 .hh{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
@@ -86,7 +86,6 @@ main{padding:28px 0 60px}
 .desc{margin:0;font-size:15px;line-height:1.7}
 .desc.clip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .more{align-self:flex-start;border:0;background:none;color:var(--blue);padding:0;cursor:pointer;font-size:14px;min-height:28px}
-:root[data-theme=dark] .more{color:#8fb4ff}
 .mem{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
 .sim{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:22px;background:var(--bg);cursor:pointer;text-align:left}
 .sim:hover{border-color:var(--gr)}
@@ -97,22 +96,48 @@ main{padding:28px 0 60px}
 .sim small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
 .sim span{line-height:1.25;font-size:14px}
 .empty{padding:60px 0;text-align:center;color:var(--mut)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.tbl table{border-collapse:collapse;width:max-content;min-width:100%;font-size:14px}
+.tbl th{position:sticky;top:0;background:var(--chip);text-align:left;font-weight:700;padding:10px 12px;white-space:nowrap;font-size:13px}
+.tbl th.so{cursor:pointer}.tbl th.so:hover{color:var(--grd)}
+.tbl td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top;max-width:240px}
+.tbl tr:hover td{background:color-mix(in srgb,var(--gr) 6%,transparent)}
+.tbl .who{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;text-align:left;min-height:44px}
+.tbl .who .av{width:36px;height:36px;font-size:14px}
+.tbl .who small{display:block;color:var(--mut);font-size:12px}
+.tbl .lk{font-size:14px;margin-right:6px}
+.st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;white-space:nowrap}
+.st.m{background:color-mix(in srgb,#e0559a 18%,var(--card));color:#c2367c}.st.l{background:color-mix(in srgb,var(--gr) 18%,var(--card));color:var(--grd)}.st.s{background:var(--chip);color:var(--mut)}
+.cnt{color:var(--mut);font-size:14px;margin:0 0 12px}
+.fams{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:8px}
+.fams button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);cursor:pointer;font-size:14px;white-space:nowrap}
+.fams button i{font-style:normal;color:var(--mut);margin-left:4px}
+.fams button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+.fams button[aria-pressed=true] i{color:inherit;opacity:.75}
+.ft{position:relative;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px}
+.ft-in{position:relative;width:max-content;min-width:100%;display:flex;flex-direction:column;gap:46px;align-items:center}
+.ft-row{display:flex;gap:26px;align-items:flex-start;justify-content:center;position:relative;z-index:1}
+.ft-u{display:flex;gap:22px;align-items:flex-start}
+.ft svg{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.ft .nd{background:var(--card)}
+.ft .nd.hit .av{box-shadow:0 0 0 3px var(--gr)}
+.ft h3{margin:0 0 4px;font-size:22px}
+.ftw{display:flex;flex-direction:column;gap:6px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:13px}
 </style>
 <main class="wrap" id="main"><p class="empty" id="loading">正在载入存档数据…</p></main>
 
 <style>
 dialog{border:0;padding:0;border-radius:22px;width:min(680px,95vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(10,25,60,.55)}
-.dh{background:linear-gradient(160deg,var(--deep),var(--blue));color:#fff;padding:22px 22px 18px;display:flex;gap:16px;align-items:center}
-.dh .av{width:96px;height:96px;font-size:36px;border:3px solid rgba(255,255,255,.7)}
+dialog::backdrop{background:rgba(20,28,22,.5)}
+.dh{background:color-mix(in srgb,var(--gr) 14%,var(--card));color:var(--ink);border-bottom:1px solid var(--line);padding:22px 22px 18px;display:flex;gap:16px;align-items:center}
+.dh .av{width:96px;height:96px;font-size:36px;border:3px solid var(--card)}
 .dh h3{margin:0;font-size:26px;line-height:1.15}
-.dh p{margin:4px 0 0;opacity:.88;font-size:14px}
+.dh p{margin:4px 0 0;color:var(--mut);font-size:14px}
 .dh .en{margin:2px 0 0;font-size:16px;opacity:1;font-weight:500}
-.dh .en a{color:#cfe0ff;text-underline-offset:3px}
+.dh .en a{color:var(--blue);text-underline-offset:3px}
 .wk{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:15px}
-:root[data-theme=dark] .wk{color:#8fb4ff}
-.x{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.x{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer}
 .db{padding:18px 22px 24px;overflow:auto}
 .db h4{margin:16px 0 8px;font-size:14px;color:var(--mut);font-weight:500}
 .db h4:first-child{margin-top:0}
@@ -136,7 +161,6 @@ dialog::backdrop{background:rgba(10,25,60,.55)}
 .pair{display:flex;align-items:center;gap:2px}
 .pair i{font-style:normal;color:#e0559a;font-size:16px}
 .lk{border:0;background:none;padding:2px 0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px}
-:root[data-theme=dark] .lk{color:#8fb4ff}
 </style>
 <dialog id="dlg"><div class="dh"><div class="av" id="dAv"></div><div><h3 id="dName"></h3><p class="en"><a id="dEn" target="_blank" rel="noopener"></a></p><p id="dSub"></p></div><button class="x" id="dX" aria-label="关闭">×</button></div><div class="db" id="dBody"></div></dialog>
 
@@ -146,7 +170,8 @@ dialog::backdrop{background:rgba(10,25,60,.55)}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D,W='all';
+let D,W='all',V='families',SORT=['w',1],FAM=null,COMPS=null;
+const AO={'老年':0,'成年':1,'青年':2,'青少年':3,'儿童':4,'幼儿':5,'婴儿':6,'新生儿':7,'':8};
 const pet=s=>s.sp!=='人类';
 const ini=s=>esc([...s.f||s.n][0]||'?')+(s.img?`<img src="${esc(s.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'');
 const avc=s=>pet(s)?'pet':s.s;
@@ -161,15 +186,21 @@ function init(){
   const tc={};sims.forEach(s=>s.t.forEach(t=>tc[t]=(tc[t]||0)+1));
   $('tr').insertAdjacentHTML('beforeend',Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<option value="${esc(t)}">${esc(t)}（${n}）</option>`).join(''));
   ['q','age','sp','tr','bio'].forEach(id=>$(id).addEventListener('input',render));
+  $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.v==='families'?'':b.dataset.v;setView(b.dataset.v)});
+  addEventListener('hashchange',()=>setView(location.hash.slice(1)||'families'));
   $('worlds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W=b.dataset.w;render();scrollTo({top:$('main').offsetTop-130,behavior:'smooth'})});
   $('main').addEventListener('click',e=>{
     const m=e.target.closest('.more');if(m){const p=m.previousElementSibling;p.classList.toggle('clip');m.textContent=p.classList.contains('clip')?'展开全文':'收起';return}
-    const b=e.target.closest('.sim');if(b)open(b.dataset.id)});
+    const so=e.target.closest('th.so');if(so){const k=so.dataset.k;SORT=[k,SORT[0]===k?-SORT[1]:1];render();return}
+    const fb=e.target.closest('.fams button');if(fb){FAM=+fb.dataset.f;render();return}
+    const b=e.target.closest('.sim,.lk,.who,.nd');if(b)open(b.dataset.id)});
+  addEventListener('resize',()=>{if(V==='tree')drawLines()});
   $('dBody').addEventListener('click',e=>{const b=e.target.closest('.lk,.nd:not(.me)');if(b)open(b.dataset.id)});
   $('dX').addEventListener('click',()=>$('dlg').close());
   $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-  render();
+  setView(location.hash.slice(1)||'families');
 }
+function setView(v){V=['tree','table'].includes(v)?v:'families';for(const b of $('views').children)b.setAttribute('aria-selected',b.dataset.v===V);$('bio').closest('label').style.display=V==='families'?'':'none';render()}
 
 function match(s,h,q,age,sp,tr){
   if(age&&s.a!==age)return false;if(sp&&s.sp!==sp)return false;if(tr&&!s.t.includes(tr))return false;
@@ -178,6 +209,7 @@ function match(s,h,q,age,sp,tr){
 }
 
 function render(){
+  if(V==='table')return renderTable();if(V==='tree')return renderTree();
   const q=$('q').value.trim().toLowerCase(),age=$('age').value,sp=$('sp').value,tr=$('tr').value,bio=$('bio').checked;
   const filt=age||sp||tr||q;
   let html='',navs=[`<button data-w="all" aria-pressed="${W==='all'}">全部世界</button>`];
@@ -197,6 +229,71 @@ function render(){
   $('worlds').innerHTML=navs.join('');
   $('main').innerHTML=html||'<p class="empty">没有符合条件的模拟市民。</p>';
 }
+
+function navW(counts){$('worlds').innerHTML=[`<button data-w="all" aria-pressed="${W==='all'}">全部世界</button>`,...D.worlds.map(w=>`<button data-w="${w.id}" aria-pressed="${W===w.id}">${esc(w.name)}<i>${counts[w.id]||0}</i></button>`)].join('')}
+function filters(){return{q:$('q').value.trim().toLowerCase(),age:$('age').value,sp:$('sp').value,tr:$('tr').value}}
+const wOf=id=>(D.hh[D.sims[id].h]||{}).w;
+const links=ids=>(ids||[]).filter(x=>D.sims[x]).map(lk).join('');
+function marital(s){if(pet(s))return['','—'];if(s.sp_)return['m','已婚'];if(s.lv)return['l','恋爱中'];return['s','单身']}
+
+function renderTable(){
+  const f=filters();const counts={};
+  let rows=Object.entries(D.sims).filter(([id,s])=>{const h=D.hh[s.h]||{n:'',lot:''};if(!match(s,h,f.q,f.age,f.sp,f.tr))return false;const w=wOf(id);counts[w]=(counts[w]||0)+1;return W==='all'||W===w});
+  navW(counts);
+  const wi=Object.fromEntries(D.worlds.map((w,i)=>[w.id,i]));
+  const key={n:([,s])=>s.n,a:([,s])=>AO[s.a],w:([id,s])=>wi[wOf(id)]*1000+(D.worlds[wi[wOf(id)]].hh.indexOf(s.h)),h:([,s])=>(D.hh[s.h]||{}).n||'',m:([,s])=>marital(s)[1]};
+  const k=key[SORT[0]];rows.sort((a,b)=>{const x=k(a),y=k(b);return (x<y?-1:x>y?1:AO[a[1].a]-AO[b[1].a])*SORT[1]});
+  const th=(t,k)=>k?`<th class="so" data-k="${k}">${t}${SORT[0]===k?(SORT[1]>0?' ▲':' ▼'):''}</th>`:`<th>${t}</th>`;
+  const body=rows.map(([id,s])=>{const h=D.hh[s.h]||{};const w=D.worlds[wi[wOf(id)]];const [mc,mt]=marital(s);
+    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small></span></button></td><td>${esc(s.a)}</td><td>${pet(s)?esc(s.sp):sexT(s)}</td><td>${w&&w.id!=='none'?esc(w.name):'无固定住所'}</td><td>${esc(h.n||'')}</td><td>${esc(h.lot||'')}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}</td><td>${links([s.sp_])}${links(s.lv)}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
+  $('main').innerHTML=rows.length?`<p class="cnt">共 ${rows.length} 位模拟市民。点表头可以排序，点名字可以查看详情。</p><div class="tbl"><table><thead><tr>${th('姓名','n')}${th('年龄','a')}${th('性别')}${th('世界','w')}${th('家庭','h')}${th('住址')}${th('婚恋','m')}${th('配偶 · 恋人')}${th('父母')}${th('兄弟姐妹')}${th('子女')}${th('前任')}${th('暧昧')}</tr></thead><tbody>${body}</tbody></table></div>`:'<p class="empty">没有符合条件的模拟市民。</p>';
+}
+
+function comps(){if(COMPS)return COMPS;const S=D.sims,adj={};const ln=(a,b)=>{if(!S[a]||!S[b])return;(adj[a]||=new Set).add(b);(adj[b]||=new Set).add(a)};
+  for(const [id,s] of Object.entries(S)){ln(id,s.m);ln(id,s.p);ln(id,s.sp_)}
+  const seen=new Set(),out=[];
+  for(const id of Object.keys(adj)){if(seen.has(id))continue;const st=[id],c=[];seen.add(id);while(st.length){const x=st.pop();c.push(x);for(const y of adj[x])if(!seen.has(y)){seen.add(y);st.push(y)}}
+    const par=c.some(x=>c.includes(S[x].m)||c.includes(S[x].p));if(c.length<3&&!par)continue;
+    const ln2={};c.forEach(x=>{const l=S[x].l||S[x].n;ln2[l]=(ln2[l]||0)+1});
+    const name=Object.entries(ln2).sort((a,b)=>b[1]-a[1])[0][0];
+    const wc={};c.forEach(x=>{const w=wOf(x);wc[w]=(wc[w]||0)+1});const w=Object.entries(wc).sort((a,b)=>b[1]-a[1])[0][0];
+    out.push({ids:c,name:name+'家族',w})}
+  out.sort((a,b)=>b.ids.length-a.ids.length);return COMPS=out}
+
+function renderTree(){
+  const f=filters(),C=comps(),counts={};
+  const hit=id=>{const s=D.sims[id];return match(s,D.hh[s.h]||{n:'',lot:''},f.q,f.age,f.sp,f.tr)};
+  const filt=f.q||f.age||f.sp||f.tr;
+  const list=C.map((c,i)=>({c,i,h:filt?c.ids.filter(hit):[]})).filter(x=>(!filt||x.h.length)&&(counts[x.c.w]=(counts[x.c.w]||0)+1)&&(W==='all'||W===x.c.w));
+  navW(counts);
+  if(!list.length){$('main').innerHTML='<p class="empty">没有符合条件的家族。</p>';return}
+  if(!list.some(x=>x.i===FAM))FAM=list[0].i;
+  const cur=list.find(x=>x.i===FAM),c=cur.c,S=D.sims,ids=new Set(c.ids);
+  const gen={};c.ids.forEach(x=>gen[x]=0);
+  for(let k=0;k<60;k++){let ch=false;for(const x of c.ids){for(const p of [S[x].m,S[x].p])if(ids.has(p)&&gen[x]<gen[p]+1){gen[x]=gen[p]+1;ch=true}const sp=S[x].sp_||(S[x].lv||[]).find(y=>ids.has(y));if(ids.has(sp)&&gen[sp]!==gen[x]){const m=Math.max(gen[sp],gen[x]);gen[sp]=gen[x]=m;ch=true}}if(!ch)break}
+  const G=[...new Set(Object.values(gen))].sort((a,b)=>a-b);const pos={};const rows=[];
+  for(const g of G){const mem=c.ids.filter(x=>gen[x]===g);const used=new Set(),units=[];
+    for(const x of mem){if(used.has(x))continue;used.add(x);const sp=ids.has(S[x].sp_)?S[x].sp_:(S[x].lv||[]).find(y=>ids.has(y)&&!used.has(y));if(ids.has(sp)&&gen[sp]===g&&!used.has(sp)){used.add(sp);units.push(S[x].s==='M'?[x,sp]:[sp,x])}else units.push([x])}
+    const pk=u=>{const v=u.flatMap(x=>[S[x].m,S[x].p]).filter(p=>p in pos).map(p=>pos[p]);return v.length?Math.min(...v):1e9};
+    units.sort((a,b)=>pk(a)-pk(b));let i=0;units.forEach(u=>u.forEach(x=>pos[x]=i++));rows.push(units)}
+  const hs=new Set(cur.h);
+  const html=rows.map(units=>`<div class="ft-row">${units.map(u=>`<div class="ft-u">${u.map(x=>nd(x).replace('class="nd','class="nd'+(hs.has(x)?' hit':''))).join('')}</div>`).join('')}</div>`).join('');
+  $('main').innerHTML=`<div class="fams">${list.map(x=>`<button data-f="${x.i}" aria-pressed="${x.i===FAM}">${esc(x.c.name)}<i>${x.c.ids.length}</i></button>`).join('')}</div>
+  <div class="ftw"><h3 style="margin:0;font-size:22px">${esc(c.name)}</h3><p class="cnt">${c.ids.length} 位成员，${G.length} 代。粉色实线连接夫妻，粉色虚线连接恋人，灰绿色线连接父母和子女，点头像查看详情。</p></div>
+  <div class="ft" id="ft"><div class="ft-in" id="ftin">${html}<svg id="ftsvg"></svg></div></div>`;
+  requestAnimationFrame(drawLines);
+}
+function drawLines(){const box=$('ftin');if(!box)return;const svg=$('ftsvg'),S=D.sims;const br=box.getBoundingClientRect();
+  svg.setAttribute('width',box.scrollWidth);svg.setAttribute('height',box.scrollHeight);
+  const R={};box.querySelectorAll('.nd').forEach(n=>{const r=n.querySelector('.av').getBoundingClientRect();R[n.dataset.id]={x:r.left+r.width/2-br.left,t:r.top-br.top,b:r.bottom-br.top,cy:r.top+r.height/2-br.top,l:r.left-br.left,r:r.right-br.left}});
+  let p='',q='',r='';const fam={};
+  for(const id in R){const s=S[id];const ps=[s.m,s.p].filter(x=>R[x]).sort();if(ps.length)(fam[ps.join('|')]||=[]).push(id);
+    const seg=(o)=>{const a=R[id],b=R[o];const [L,Rr]=a.x<b.x?[a,b]:[b,a];return `M${L.r} ${L.cy}H${Rr.l}`};
+    if(R[s.sp_]&&id<s.sp_)q+=seg(s.sp_);(s.lv||[]).forEach(o=>{if(R[o]&&id<o)r+=seg(o)})}
+  for(const [k,kids] of Object.entries(fam)){const ps=k.split('|').map(x=>R[x]);const px=ps.reduce((a,b)=>a+b.x,0)/ps.length;const pb=Math.max(...ps.map(x=>ps.length>1?x.cy:x.b));
+    const ct=Math.min(...kids.map(x=>R[x].t));const by=ct-16;const xs=kids.map(x=>R[x].x);
+    p+=`M${px} ${pb}V${by}M${Math.min(px,...xs)} ${by}H${Math.max(px,...xs)}`;kids.forEach(x=>p+=`M${R[x].x} ${by}V${R[x].t}`)}
+  svg.innerHTML=`<path d="${p}" fill="none" stroke="#8aa893" stroke-width="2"/><path d="${q}" fill="none" stroke="#e0559a" stroke-width="3"/><path d="${r}" fill="none" stroke="#e0559a" stroke-width="3" stroke-dasharray="5 5"/>`}
 
 function card(hid,h,hits){
   const mem=h.mem.map(id=>{const s=D.sims[id];return `<button class="sim${hits&&hits.has(id)?' hit':''}" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc([s.en,sub(s)].filter(Boolean).join(' · '))}</small></span></button>`}).join('');
@@ -227,7 +324,7 @@ function open(id){
   $('dAv').className='av '+avc(s);$('dAv').innerHTML=ini(s);
   $('dName').textContent=s.n;$('dEn').textContent=s.en?s.en+' ↗':'';if(s.wk)$('dEn').href='https://sims.fandom.com/wiki/'+encodeURIComponent(s.wk);else $('dEn').removeAttribute('href');
   $('dSub').textContent=[sub(s),h.n||'',w&&w.id!=='none'?w.name:''].filter(Boolean).join(' · ');
-  const rows=[['配偶',[s.sp_]],['母亲',[s.m]],['父亲',[s.p]],['兄弟姐妹',s.sib],['子女',s.c],['同住家人',(h.mem||[]).filter(x=>x!==id&&x!==s.sp_&&x!==s.m&&x!==s.p&&!s.sib.includes(x)&&!s.c.includes(x))]]
+  const rows=[['配偶',[s.sp_]],['母亲',[s.m]],['父亲',[s.p]],['恋人',s.lv||[]],['兄弟姐妹',s.sib],['子女',s.c],['前任',s.ex||[]],['暧昧',s.cr||[]],['关系恶劣',s.en_||[]],['同住家人',(h.mem||[]).filter(x=>x!==id&&x!==s.sp_&&x!==s.m&&x!==s.p&&!s.sib.includes(x)&&!s.c.includes(x)&&!(s.lv||[]).includes(x))]]
     .map(([k,ids])=>[k,ids.filter(Boolean).map(lk).filter(Boolean)]).filter(r=>r[1].length);
   $('dBody').innerHTML=
     `<h4>特征</h4><div class="tags">${s.t.length?s.t.map(t=>`<span class="tag t">${esc(t)}</span>`).join(''):'<span class="tag">未识别</span>'}</div>`+
