@@ -102,13 +102,14 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);fon
 <main class="wrap" id="main"><p class="empty" id="loading">正在载入存档数据…</p></main>
 
 <style>
-dialog{border:0;padding:0;border-radius:22px;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog{border:0;padding:0;border-radius:22px;width:min(680px,95vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(10,25,60,.55)}
 .dh{background:linear-gradient(160deg,var(--deep),var(--blue));color:#fff;padding:22px 22px 18px;display:flex;gap:16px;align-items:center}
 .dh .av{width:96px;height:96px;font-size:36px;border:3px solid rgba(255,255,255,.7)}
 .dh h3{margin:0;font-size:26px;line-height:1.15}
 .dh p{margin:4px 0 0;opacity:.88;font-size:14px}
-.dh .en{margin:2px 0 0;font-size:16px;opacity:1;font-weight:500;color:#cfe0ff}
+.dh .en{margin:2px 0 0;font-size:16px;opacity:1;font-weight:500}
+.dh .en a{color:#cfe0ff;text-underline-offset:3px}
 .wk{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:15px}
 :root[data-theme=dark] .wk{color:#8fb4ff}
 .x{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
@@ -121,10 +122,23 @@ dialog::backdrop{background:rgba(10,25,60,.55)}
 .rel{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 10px;align-items:start;font-size:15px}
 .rel dt{color:var(--mut)}
 .rel dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0 2px;overflow-x:auto}
+.gen{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;position:relative;width:100%}
+.gl{width:100%;text-align:center;font-size:12px;color:var(--mut);margin:2px 0 6px}
+.vl{width:2px;height:18px;background:var(--line);margin:4px 0}
+.nd{display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;border:0;background:none;padding:4px 2px;border-radius:12px;cursor:pointer;color:inherit}
+.nd:hover{background:var(--chip)}
+.nd .av{width:52px;height:52px;font-size:20px}
+.nd b{font-size:12px;font-weight:500;line-height:1.25;text-align:center}
+.nd small{font-size:11px;color:var(--mut);line-height:1.2;text-align:center}
+.nd.me .av{box-shadow:0 0 0 3px var(--gr)}
+.nd.me{cursor:default}
+.pair{display:flex;align-items:center;gap:2px}
+.pair i{font-style:normal;color:#e0559a;font-size:16px}
 .lk{border:0;background:none;padding:2px 0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 :root[data-theme=dark] .lk{color:#8fb4ff}
 </style>
-<dialog id="dlg"><div class="dh"><div class="av" id="dAv"></div><div><h3 id="dName"></h3><p class="en" id="dEn"></p><p id="dSub"></p></div><button class="x" id="dX" aria-label="关闭">×</button></div><div class="db" id="dBody"></div></dialog>
+<dialog id="dlg"><div class="dh"><div class="av" id="dAv"></div><div><h3 id="dName"></h3><p class="en"><a id="dEn" target="_blank" rel="noopener"></a></p><p id="dSub"></p></div><button class="x" id="dX" aria-label="关闭">×</button></div><div class="db" id="dBody"></div></dialog>
 
 <footer><div class="wrap">数据读取自模拟市民4存档文件。特征按游戏内部编号对照中文名称，未能识别的隐藏特征没有列出。英文名和照片来自 <a href="https://sims.fandom.com/wiki/The_Sims_Wiki" style="color:inherit">The Sims Wiki</a>，图片版权归 EA 所有。本页面为个人制作，与 EA 和 Maxis 无关。</div></footer>
 
@@ -151,7 +165,7 @@ function init(){
   $('main').addEventListener('click',e=>{
     const m=e.target.closest('.more');if(m){const p=m.previousElementSibling;p.classList.toggle('clip');m.textContent=p.classList.contains('clip')?'展开全文':'收起';return}
     const b=e.target.closest('.sim');if(b)open(b.dataset.id)});
-  $('dBody').addEventListener('click',e=>{const b=e.target.closest('.lk');if(b)open(b.dataset.id)});
+  $('dBody').addEventListener('click',e=>{const b=e.target.closest('.lk,.nd:not(.me)');if(b)open(b.dataset.id)});
   $('dX').addEventListener('click',()=>$('dlg').close());
   $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
   render();
@@ -190,20 +204,35 @@ function card(hid,h,hits){
   return `<article class="hh"><h3>${esc(h.n)}</h3><div class="meta">${h.lot?`<span>住址：${esc(h.lot)}</span>`:''}<span>家庭资金 <b>§${h.money.toLocaleString()}</b></span><span>${h.mem.length} 位成员</span></div>${h.d?`<p class="desc${long?' clip':''}">${esc(h.d)}</p>${long?'<button class="more">展开全文</button>':''}`:''}<div class="mem">${mem}</div></article>`;
 }
 
+function nd(id,me){const s=D.sims[id];if(!s)return'';return `<button class="nd${me?' me':''}" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><b>${esc(s.n)}</b>${s.en?`<small>${esc(s.en)}</small>`:''}</button>`}
+function tree(id){const s=D.sims[id];const P=x=>x&&D.sims[x];
+  const par=[s.m,s.p].filter(P);
+  const gp=par.flatMap(x=>[D.sims[x].m,D.sims[x].p]).filter(P);
+  const kids=s.c.filter(P);const gk=[...new Set(kids.flatMap(k=>D.sims[k].c))].filter(P);
+  const rows=[];
+  const gen=(lab,ids)=>`<div class="gl">${lab}</div><div class="gen">${ids}</div>`;
+  if(gp.length)rows.push(gen('祖父母 · 外祖父母',gp.map(x=>nd(x)).join('')));
+  if(par.length)rows.push(gen('父母',par.length==2?`<span class="pair">${nd(par[0])}<i>♥</i>${nd(par[1])}</span>`:nd(par[0])));
+  const mid=(s.sp_&&P(s.sp_)?`<span class="pair">${nd(id,1)}<i>♥</i>${nd(s.sp_)}</span>`:nd(id,1))+s.sib.filter(P).map(x=>nd(x)).join('');
+  rows.push(gen(s.sib.length?'本人 · 配偶 · 兄弟姐妹':(s.sp_?'本人 · 配偶':'本人'),mid));
+  if(kids.length)rows.push(gen('子女',kids.map(x=>nd(x)).join('')));
+  if(gk.length)rows.push(gen('孙辈',gk.map(x=>nd(x)).join('')));
+  if(rows.length<2)return'';
+  return `<h4>家谱</h4><div class="tree">${rows.join('<div class="vl"></div>')}</div>`}
 function lk(id){const s=D.sims[id];return s?`<button class="lk" data-id="${id}">${esc(s.n)}</button>`:''}
 
 function open(id){
   const s=D.sims[id];if(!s)return;const h=D.hh[s.h]||{};
   const w=D.worlds.find(w=>w.id===h.w);
   $('dAv').className='av '+avc(s);$('dAv').innerHTML=ini(s);
-  $('dName').textContent=s.n;$('dEn').textContent=s.en||'';
+  $('dName').textContent=s.n;$('dEn').textContent=s.en?s.en+' ↗':'';if(s.wk)$('dEn').href='https://sims.fandom.com/wiki/'+encodeURIComponent(s.wk);else $('dEn').removeAttribute('href');
   $('dSub').textContent=[sub(s),h.n||'',w&&w.id!=='none'?w.name:''].filter(Boolean).join(' · ');
   const rows=[['配偶',[s.sp_]],['母亲',[s.m]],['父亲',[s.p]],['兄弟姐妹',s.sib],['子女',s.c],['同住家人',(h.mem||[]).filter(x=>x!==id&&x!==s.sp_&&x!==s.m&&x!==s.p&&!s.sib.includes(x)&&!s.c.includes(x))]]
     .map(([k,ids])=>[k,ids.filter(Boolean).map(lk).filter(Boolean)]).filter(r=>r[1].length);
   $('dBody').innerHTML=
     `<h4>特征</h4><div class="tags">${s.t.length?s.t.map(t=>`<span class="tag t">${esc(t)}</span>`).join(''):'<span class="tag">未识别</span>'}</div>`+
     `<h4>基本信息</h4><div class="tags">${[s.a,pet(s)?s.sp:sexT(s),h.lot?'住在'+h.lot:''].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`+
-    (rows.length?`<h4>家人</h4><dl class="rel">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v.join('')}</dd>`).join('')}</dl>`:'')+
+    tree(id)+(rows.length?`<h4>家人</h4><dl class="rel">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v.join('')}</dd>`).join('')}</dl>`:'')+
     (h.d?`<h4>家庭简介</h4><p class="desc">${esc(h.d)}</p>`:'')+
     (s.wk?`<h4>更多资料</h4><a class="wk" href="https://sims.fandom.com/wiki/${encodeURIComponent(s.wk)}" target="_blank" rel="noopener">在 The Sims Wiki 查看 ${esc(s.en)}</a>`:'');
   if(!$('dlg').open)$('dlg').showModal();
