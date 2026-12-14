@@ -97,16 +97,16 @@ main{padding:28px 0 60px}
 .sim span{line-height:1.25;font-size:14px}
 .empty{padding:60px 0;text-align:center;color:var(--mut)}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.tbl table{border-collapse:collapse;width:max-content;min-width:100%;font-size:13px}
-.tbl th{position:sticky;top:0;background:var(--chip);text-align:left;font-weight:700;padding:8px 8px;white-space:nowrap;font-size:13px}
+.tbl table{border-collapse:collapse;width:100%;min-width:760px;table-layout:fixed;font-size:13px}
+.tbl col.c1{width:13%}.tbl col.c2{width:4.5%}.tbl col.c3{width:5.5%}.tbl col.c4{width:9%}.tbl col.c5{width:6.5%}.tbl col.c6{width:9%}.tbl col.c7,.tbl col.c8,.tbl col.c9{width:10%}.tbl col.c10{width:11.5%}.tbl col.c11,.tbl col.c12{width:5.5%}
+.tbl th{background:var(--chip);text-align:left;font-weight:700;padding:8px 6px;font-size:12px;line-height:1.3;vertical-align:bottom}
 .tbl th.so{cursor:pointer}.tbl th.so:hover{color:var(--grd)}
-.tbl td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;max-width:150px;line-height:1.45}
-.tbl td.nw{white-space:nowrap}
+.tbl td{padding:6px 6px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4;overflow-wrap:anywhere}
 .tbl td .lk{display:block;margin:0;padding:1px 0;font-size:13px;text-align:left}
 .tbl td small.r{color:var(--mut);font-size:12px;margin-right:2px}
 .tbl tr:hover td{background:color-mix(in srgb,var(--gr) 6%,transparent)}
-.tbl .who{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;text-align:left;min-height:36px;font-size:13px;max-width:170px}
-.tbl .who .av{width:30px;height:30px;font-size:12px}
+.tbl .who{display:flex;align-items:flex-start;gap:5px;border:0;background:none;padding:0;cursor:pointer;text-align:left;min-height:32px;font-size:13px;width:100%}
+.tbl .who .av{width:26px;height:26px;font-size:11px}
 .tbl .who small{display:block;color:var(--mut);font-size:11px;line-height:1.2}
 
 .st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap;margin-bottom:2px}
@@ -249,8 +249,8 @@ function renderTable(){
   const th=(t,k)=>k?`<th class="so" data-k="${k}">${t}${SORT[0]===k?(SORT[1]>0?' ▲':' ▼'):''}</th>`:`<th>${t}</th>`;
   const body=rows.map(([id,s])=>{const h=D.hh[s.h]||{};const w=D.worlds[wi[wOf(id)]];const [mc,mt]=marital(s);
     const ppl=[[s.sp_,'配偶'],[s.fi&&s.fi!==s.sp_?s.fi:null,'未婚夫妻'],...(s.lv||[]).filter(x=>x!==s.sp_&&x!==s.fi).map(x=>[x,'恋人'])].filter(([x])=>D.sims[x]);
-    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small></span></button></td><td class="nw">${pet(s)?esc(s.sp):sexT(s)}</td><td class="nw">${esc(s.a)}</td><td>${esc(h.n||'')}</td><td class="nw">${w&&w.id!=='none'?esc(w.name):'无'}</td><td>${esc(h.lot||'')}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}${ppl.map(([x,r])=>(r==='恋人'?'<small class="r">恋人</small>':'')+lk(x)).join('')}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
-  $('main').innerHTML=rows.length?`<p class="cnt">共 ${rows.length} 位模拟市民。点表头可以排序，点名字可以查看详情。</p><div class="tbl"><table><thead><tr>${th('姓名','n')}${th('性别','x')}${th('年龄','a')}${th('家庭','h')}${th('城镇','w')}${th('住址')}${th('父母')}${th('兄弟姐妹')}${th('子女')}${th('婚恋 · 配偶 · 恋人','m')}${th('前任')}${th('暧昧')}</tr></thead><tbody>${body}</tbody></table></div>`:'<p class="empty">没有符合条件的模拟市民。</p>';
+    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small></span></button></td><td>${pet(s)?esc(s.sp):sexT(s)}</td><td>${esc(s.a)}</td><td>${esc(h.n||'')}</td><td>${w&&w.id!=='none'?esc(w.name):'无'}</td><td>${esc(h.lot||'')}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}${ppl.map(([x,r])=>(r==='恋人'?'<small class="r">恋人</small>':'')+lk(x)).join('')}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
+  $('main').innerHTML=rows.length?`<p class="cnt">共 ${rows.length} 位模拟市民。点表头可以排序，点名字可以查看详情。</p><div class="tbl"><table><colgroup>${Array.from({length:12},(_,i)=>`<col class="c${i+1}">`).join('')}</colgroup><thead><tr>${th('姓名','n')}${th('性别','x')}${th('年龄','a')}${th('家庭','h')}${th('城镇','w')}${th('住址')}${th('父母')}${th('兄弟姐妹')}${th('子女')}${th('婚恋 · 配偶','m')}${th('前任')}${th('暧昧')}</tr></thead><tbody>${body}</tbody></table></div>`:'<p class="empty">没有符合条件的模拟市民。</p>';
 }
 
 function comps(){if(COMPS)return COMPS;const S=D.sims,adj={};const ln=(a,b)=>{if(!S[a]||!S[b])return;(adj[a]||=new Set).add(b);(adj[b]||=new Set).add(a)};
