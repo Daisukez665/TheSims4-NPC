@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>模拟市民4 初始NPC图鉴</title>
-<meta name="claude:search" content="模拟市民4存档里的初始NPC图鉴网站。按世界和家庭浏览所有预设小人，可搜索姓名、家庭和特征，点开每位小人查看年龄、性别、特征与家人关系。蓝色界面配绿色钻石标志，风格类似游戏里的家庭管理界面。">
+<meta name="claude:search" content="模拟市民4存档里的初始NPC图鉴网站。按世界和家庭浏览所有预设模拟市民，附英文名和维基照片，可搜索中英文姓名、家庭和特征，点开每位模拟市民查看年龄、性别、特征与家人关系。蓝色界面配绿色钻石标志，风格类似游戏里的家庭管理界面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -35,8 +35,8 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 12px;font-weight:9
   <div class="wrap hero">
     <div>
       <h1>初始NPC图鉴</h1>
-      <p class="lede">这个存档里保存的全部预设小人，按世界和家庭整理。点开任意一位小人，可以看到年龄、特征和家人。</p>
-      <div class="stats"><div><b id="nSims">…</b><span>位小人</span></div><div><b id="nHH">…</b><span>户家庭</span></div><div><b id="nW">…</b><span>个世界</span></div></div>
+      <p class="lede">这个存档里保存的全部预设模拟市民，按世界和家庭整理。点开任意一位模拟市民，可以看到年龄、特征和家人。</p>
+      <div class="stats"><div><b id="nSims">…</b><span>位模拟市民</span></div><div><b id="nHH">…</b><span>户家庭</span></div><div><b id="nW">…</b><span>个世界</span></div></div>
     </div>
     <svg class="gem" viewBox="0 0 200 300" aria-hidden="true">
       <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#9df5a5"/><stop offset="1" stop-color="#1f9a2d"/></linearGradient></defs>
@@ -62,7 +62,7 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 12px;font-weight:9
 </style>
 <div class="bar">
   <div class="ctl">
-    <input type="search" id="q" placeholder="搜索姓名、家庭、特征或住址" aria-label="搜索">
+    <input type="search" id="q" placeholder="搜索中英文姓名、家庭、特征或住址" aria-label="搜索">
     <select id="age" aria-label="年龄"><option value="">全部年龄</option><option>老年</option><option>成年</option><option>青年</option><option>青少年</option><option>儿童</option><option>幼儿</option><option>婴儿</option><option>新生儿</option></select>
     <select id="sp" aria-label="种类"><option value="">全部种类</option><option>人类</option><option>猫</option><option>狗</option><option>小型犬</option><option>马</option></select>
     <select id="tr" aria-label="特征"><option value="">全部特征</option></select>
@@ -91,7 +91,8 @@ main{padding:28px 0 60px}
 .sim{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:22px;background:var(--bg);cursor:pointer;text-align:left}
 .sim:hover{border-color:var(--gr)}
 .sim.hit{border-color:var(--gr);box-shadow:0 0 0 2px var(--gr) inset}
-.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:#fff}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:#fff;overflow:hidden;position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;background:var(--card)}
 .M{background:#2f6fe0}.F{background:#e0559a}.U{background:#7b8aa8}.pet{background:#d98a1f}
 .sim small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
 .sim span{line-height:1.25;font-size:14px}
@@ -104,9 +105,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);fon
 dialog{border:0;padding:0;border-radius:22px;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(10,25,60,.55)}
 .dh{background:linear-gradient(160deg,var(--deep),var(--blue));color:#fff;padding:22px 22px 18px;display:flex;gap:16px;align-items:center}
-.dh .av{width:64px;height:64px;font-size:28px;border:3px solid rgba(255,255,255,.7)}
+.dh .av{width:96px;height:96px;font-size:36px;border:3px solid rgba(255,255,255,.7)}
 .dh h3{margin:0;font-size:26px;line-height:1.15}
 .dh p{margin:4px 0 0;opacity:.88;font-size:14px}
+.dh .en{margin:2px 0 0;font-size:16px;opacity:1;font-weight:500;color:#cfe0ff}
+.wk{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:15px}
+:root[data-theme=dark] .wk{color:#8fb4ff}
 .x{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
 .db{padding:18px 22px 24px;overflow:auto}
 .db h4{margin:16px 0 8px;font-size:14px;color:var(--mut);font-weight:500}
@@ -120,9 +124,9 @@ dialog::backdrop{background:rgba(10,25,60,.55)}
 .lk{border:0;background:none;padding:2px 0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 :root[data-theme=dark] .lk{color:#8fb4ff}
 </style>
-<dialog id="dlg"><div class="dh"><div class="av" id="dAv"></div><div><h3 id="dName"></h3><p id="dSub"></p></div><button class="x" id="dX" aria-label="关闭">×</button></div><div class="db" id="dBody"></div></dialog>
+<dialog id="dlg"><div class="dh"><div class="av" id="dAv"></div><div><h3 id="dName"></h3><p class="en" id="dEn"></p><p id="dSub"></p></div><button class="x" id="dX" aria-label="关闭">×</button></div><div class="db" id="dBody"></div></dialog>
 
-<footer><div class="wrap">数据读取自模拟市民4存档文件。特征按游戏内部编号对照中文名称，未能识别的隐藏特征没有列出。与 EA 和 Maxis 无关。</div></footer>
+<footer><div class="wrap">数据读取自模拟市民4存档文件。特征按游戏内部编号对照中文名称，未能识别的隐藏特征没有列出。英文名和照片来自 <a href="https://sims.fandom.com/wiki/The_Sims_Wiki" style="color:inherit">The Sims Wiki</a>，图片版权归 EA 所有。本页面为个人制作，与 EA 和 Maxis 无关。</div></footer>
 
 <script>
 {
@@ -130,7 +134,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D,W='all';
 const pet=s=>s.sp!=='人类';
-const ini=s=>esc([...s.f||s.n][0]||'?');
+const ini=s=>esc([...s.f||s.n][0]||'?')+(s.img?`<img src="${esc(s.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'');
 const avc=s=>pet(s)?'pet':s.s;
 const sexT=s=>s.s==='M'?'男':s.s==='F'?'女':'';
 const sub=s=>[s.a,pet(s)?s.sp:sexT(s)].filter(Boolean).join(' · ');
@@ -155,7 +159,7 @@ function init(){
 
 function match(s,h,q,age,sp,tr){
   if(age&&s.a!==age)return false;if(sp&&s.sp!==sp)return false;if(tr&&!s.t.includes(tr))return false;
-  if(q&&!(s.n+s.f+s.l+h.n+h.lot+s.t.join('')).toLowerCase().includes(q))return false;
+  if(q&&!(s.n+s.f+s.l+(s.en||'')+h.n+h.lot+s.t.join('')).toLowerCase().includes(q))return false;
   return true;
 }
 
@@ -177,11 +181,11 @@ function render(){
     html+=`<section class="wsec"><h2>${esc(w.name)}</h2><p>${n} 户家庭${w.id==='none'?'，存档里没有分配住宅的城镇居民':''}</p><div class="grid">${cards.join('')}</div></section>`;
   }
   $('worlds').innerHTML=navs.join('');
-  $('main').innerHTML=html||'<p class="empty">没有符合条件的小人。</p>';
+  $('main').innerHTML=html||'<p class="empty">没有符合条件的模拟市民。</p>';
 }
 
 function card(hid,h,hits){
-  const mem=h.mem.map(id=>{const s=D.sims[id];return `<button class="sim${hits&&hits.has(id)?' hit':''}" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(sub(s))}</small></span></button>`}).join('');
+  const mem=h.mem.map(id=>{const s=D.sims[id];return `<button class="sim${hits&&hits.has(id)?' hit':''}" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc([s.en,sub(s)].filter(Boolean).join(' · '))}</small></span></button>`}).join('');
   const long=h.d.length>90;
   return `<article class="hh"><h3>${esc(h.n)}</h3><div class="meta">${h.lot?`<span>住址：${esc(h.lot)}</span>`:''}<span>家庭资金 <b>§${h.money.toLocaleString()}</b></span><span>${h.mem.length} 位成员</span></div>${h.d?`<p class="desc${long?' clip':''}">${esc(h.d)}</p>${long?'<button class="more">展开全文</button>':''}`:''}<div class="mem">${mem}</div></article>`;
 }
@@ -192,7 +196,7 @@ function open(id){
   const s=D.sims[id];if(!s)return;const h=D.hh[s.h]||{};
   const w=D.worlds.find(w=>w.id===h.w);
   $('dAv').className='av '+avc(s);$('dAv').innerHTML=ini(s);
-  $('dName').textContent=s.n;
+  $('dName').textContent=s.n;$('dEn').textContent=s.en||'';
   $('dSub').textContent=[sub(s),h.n||'',w&&w.id!=='none'?w.name:''].filter(Boolean).join(' · ');
   const rows=[['配偶',[s.sp_]],['母亲',[s.m]],['父亲',[s.p]],['兄弟姐妹',s.sib],['子女',s.c],['同住家人',(h.mem||[]).filter(x=>x!==id&&x!==s.sp_&&x!==s.m&&x!==s.p&&!s.sib.includes(x)&&!s.c.includes(x))]]
     .map(([k,ids])=>[k,ids.filter(Boolean).map(lk).filter(Boolean)]).filter(r=>r[1].length);
@@ -200,7 +204,8 @@ function open(id){
     `<h4>特征</h4><div class="tags">${s.t.length?s.t.map(t=>`<span class="tag t">${esc(t)}</span>`).join(''):'<span class="tag">未识别</span>'}</div>`+
     `<h4>基本信息</h4><div class="tags">${[s.a,pet(s)?s.sp:sexT(s),h.lot?'住在'+h.lot:''].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`+
     (rows.length?`<h4>家人</h4><dl class="rel">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v.join('')}</dd>`).join('')}</dl>`:'')+
-    (h.d?`<h4>家庭简介</h4><p class="desc">${esc(h.d)}</p>`:'');
+    (h.d?`<h4>家庭简介</h4><p class="desc">${esc(h.d)}</p>`:'')+
+    (s.wk?`<h4>更多资料</h4><a class="wk" href="https://sims.fandom.com/wiki/${encodeURIComponent(s.wk)}" target="_blank" rel="noopener">在 The Sims Wiki 查看 ${esc(s.en)}</a>`:'');
   if(!$('dlg').open)$('dlg').showModal();
   $('dBody').scrollTop=0;
 }
