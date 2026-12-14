@@ -1,5 +1,7 @@
 # The Sims 4 Premade NPC Directory · 模拟市民4 初始NPC图鉴
 
+https://daisukez665.github.io/TheSims4-NPC/
+
 [English](#english) | [中文](#中文)
 
 ## 中文
