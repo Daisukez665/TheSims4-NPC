@@ -97,16 +97,19 @@ main{padding:28px 0 60px}
 .sim span{line-height:1.25;font-size:14px}
 .empty{padding:60px 0;text-align:center;color:var(--mut)}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.tbl table{border-collapse:collapse;width:max-content;min-width:100%;font-size:14px}
-.tbl th{position:sticky;top:0;background:var(--chip);text-align:left;font-weight:700;padding:10px 12px;white-space:nowrap;font-size:13px}
+.tbl table{border-collapse:collapse;width:max-content;min-width:100%;font-size:13px}
+.tbl th{position:sticky;top:0;background:var(--chip);text-align:left;font-weight:700;padding:8px 8px;white-space:nowrap;font-size:13px}
 .tbl th.so{cursor:pointer}.tbl th.so:hover{color:var(--grd)}
-.tbl td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top;max-width:240px}
+.tbl td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;max-width:150px;line-height:1.45}
+.tbl td.nw{white-space:nowrap}
+.tbl td .lk{display:block;margin:0;padding:1px 0;font-size:13px;text-align:left}
+.tbl td small.r{color:var(--mut);font-size:12px;margin-right:2px}
 .tbl tr:hover td{background:color-mix(in srgb,var(--gr) 6%,transparent)}
-.tbl .who{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;text-align:left;min-height:44px}
-.tbl .who .av{width:36px;height:36px;font-size:14px}
-.tbl .who small{display:block;color:var(--mut);font-size:12px}
-.tbl .lk{font-size:14px;margin-right:6px}
-.st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;white-space:nowrap}
+.tbl .who{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;text-align:left;min-height:36px;font-size:13px;max-width:170px}
+.tbl .who .av{width:30px;height:30px;font-size:12px}
+.tbl .who small{display:block;color:var(--mut);font-size:11px;line-height:1.2}
+
+.st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap;margin-bottom:2px}
 .st.m{background:color-mix(in srgb,#e0559a 18%,var(--card));color:#c2367c}.st.l{background:color-mix(in srgb,var(--gr) 18%,var(--card));color:var(--grd)}.st.s{background:var(--chip);color:var(--mut)}
 .cnt{color:var(--mut);font-size:14px;margin:0 0 12px}
 .fams{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:8px}
@@ -234,19 +237,20 @@ function navW(counts){$('worlds').innerHTML=[`<button data-w="all" aria-pressed=
 function filters(){return{q:$('q').value.trim().toLowerCase(),age:$('age').value,sp:$('sp').value,tr:$('tr').value}}
 const wOf=id=>(D.hh[D.sims[id].h]||{}).w;
 const links=ids=>(ids||[]).filter(x=>D.sims[x]).map(lk).join('');
-function marital(s){if(pet(s))return['','—'];if(s.sp_)return['m','已婚'];if(s.lv)return['l','恋爱中'];return['s','单身']}
+function marital(s){if(pet(s))return['','—'];if(s.sp_)return['m','已婚'];if(s.fi)return['l','订婚'];return['s','单身']}
 
 function renderTable(){
   const f=filters();const counts={};
   let rows=Object.entries(D.sims).filter(([id,s])=>{const h=D.hh[s.h]||{n:'',lot:''};if(!match(s,h,f.q,f.age,f.sp,f.tr))return false;const w=wOf(id);counts[w]=(counts[w]||0)+1;return W==='all'||W===w});
   navW(counts);
   const wi=Object.fromEntries(D.worlds.map((w,i)=>[w.id,i]));
-  const key={n:([,s])=>s.n,a:([,s])=>AO[s.a],w:([id,s])=>wi[wOf(id)]*1000+(D.worlds[wi[wOf(id)]].hh.indexOf(s.h)),h:([,s])=>(D.hh[s.h]||{}).n||'',m:([,s])=>marital(s)[1]};
+  const key={x:([,s])=>pet(s)?s.sp:sexT(s),n:([,s])=>s.n,a:([,s])=>AO[s.a],w:([id,s])=>wi[wOf(id)]*1000+(D.worlds[wi[wOf(id)]].hh.indexOf(s.h)),h:([,s])=>(D.hh[s.h]||{}).n||'',m:([,s])=>marital(s)[1]};
   const k=key[SORT[0]];rows.sort((a,b)=>{const x=k(a),y=k(b);return (x<y?-1:x>y?1:AO[a[1].a]-AO[b[1].a])*SORT[1]});
   const th=(t,k)=>k?`<th class="so" data-k="${k}">${t}${SORT[0]===k?(SORT[1]>0?' ▲':' ▼'):''}</th>`:`<th>${t}</th>`;
   const body=rows.map(([id,s])=>{const h=D.hh[s.h]||{};const w=D.worlds[wi[wOf(id)]];const [mc,mt]=marital(s);
-    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small></span></button></td><td>${esc(s.a)}</td><td>${pet(s)?esc(s.sp):sexT(s)}</td><td>${w&&w.id!=='none'?esc(w.name):'无固定住所'}</td><td>${esc(h.n||'')}</td><td>${esc(h.lot||'')}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}</td><td>${links([s.sp_])}${links(s.lv)}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
-  $('main').innerHTML=rows.length?`<p class="cnt">共 ${rows.length} 位模拟市民。点表头可以排序，点名字可以查看详情。</p><div class="tbl"><table><thead><tr>${th('姓名','n')}${th('年龄','a')}${th('性别')}${th('世界','w')}${th('家庭','h')}${th('住址')}${th('婚恋','m')}${th('配偶 · 恋人')}${th('父母')}${th('兄弟姐妹')}${th('子女')}${th('前任')}${th('暧昧')}</tr></thead><tbody>${body}</tbody></table></div>`:'<p class="empty">没有符合条件的模拟市民。</p>';
+    const ppl=[[s.sp_,'配偶'],[s.fi&&s.fi!==s.sp_?s.fi:null,'未婚夫妻'],...(s.lv||[]).filter(x=>x!==s.sp_&&x!==s.fi).map(x=>[x,'恋人'])].filter(([x])=>D.sims[x]);
+    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small></span></button></td><td class="nw">${pet(s)?esc(s.sp):sexT(s)}</td><td class="nw">${esc(s.a)}</td><td>${esc(h.n||'')}</td><td class="nw">${w&&w.id!=='none'?esc(w.name):'无'}</td><td>${esc(h.lot||'')}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}${ppl.map(([x,r])=>(r==='恋人'?'<small class="r">恋人</small>':'')+lk(x)).join('')}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
+  $('main').innerHTML=rows.length?`<p class="cnt">共 ${rows.length} 位模拟市民。点表头可以排序，点名字可以查看详情。</p><div class="tbl"><table><thead><tr>${th('姓名','n')}${th('性别','x')}${th('年龄','a')}${th('家庭','h')}${th('城镇','w')}${th('住址')}${th('父母')}${th('兄弟姐妹')}${th('子女')}${th('婚恋 · 配偶 · 恋人','m')}${th('前任')}${th('暧昧')}</tr></thead><tbody>${body}</tbody></table></div>`:'<p class="empty">没有符合条件的模拟市民。</p>';
 }
 
 function comps(){if(COMPS)return COMPS;const S=D.sims,adj={};const ln=(a,b)=>{if(!S[a]||!S[b])return;(adj[a]||=new Set).add(b);(adj[b]||=new Set).add(a)};
@@ -324,7 +328,7 @@ function open(id){
   $('dAv').className='av '+avc(s);$('dAv').innerHTML=ini(s);
   $('dName').textContent=s.n;$('dEn').textContent=s.en?s.en+' ↗':'';if(s.wk)$('dEn').href='https://sims.fandom.com/wiki/'+encodeURIComponent(s.wk);else $('dEn').removeAttribute('href');
   $('dSub').textContent=[sub(s),h.n||'',w&&w.id!=='none'?w.name:''].filter(Boolean).join(' · ');
-  const rows=[['配偶',[s.sp_]],['母亲',[s.m]],['父亲',[s.p]],['恋人',s.lv||[]],['兄弟姐妹',s.sib],['子女',s.c],['前任',s.ex||[]],['暧昧',s.cr||[]],['关系恶劣',s.en_||[]],['同住家人',(h.mem||[]).filter(x=>x!==id&&x!==s.sp_&&x!==s.m&&x!==s.p&&!s.sib.includes(x)&&!s.c.includes(x)&&!(s.lv||[]).includes(x))]]
+  const rows=[['配偶',[s.sp_]],['母亲',[s.m]],['父亲',[s.p]],['未婚夫妻',[s.fi&&s.fi!==s.sp_?s.fi:null]],['恋人',(s.lv||[]).filter(x=>x!==s.fi)],['兄弟姐妹',s.sib],['子女',s.c],['前任',s.ex||[]],['暧昧',s.cr||[]],['关系恶劣',s.en_||[]],['同住家人',(h.mem||[]).filter(x=>x!==id&&x!==s.sp_&&x!==s.m&&x!==s.p&&!s.sib.includes(x)&&!s.c.includes(x)&&!(s.lv||[]).includes(x))]]
     .map(([k,ids])=>[k,ids.filter(Boolean).map(lk).filter(Boolean)]).filter(r=>r[1].length);
   $('dBody').innerHTML=
     `<h4>特征</h4><div class="tags">${s.t.length?s.t.map(t=>`<span class="tag t">${esc(t)}</span>`).join(''):'<span class="tag">未识别</span>'}</div>`+
