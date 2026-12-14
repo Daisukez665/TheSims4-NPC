@@ -4,7 +4,7 @@
 
 ## 中文
 
-一个浏览模拟市民4初始NPC的图鉴网页。数据读取自一个只保存了预设小人的存档。
+一个浏览模拟市民4初始NPC的图鉴网页。
 
 - 收录 364 位小人，172 户家庭，26 个世界
 - 按世界和家庭浏览，显示住址、家庭资金和游戏自带的家庭简介
@@ -13,11 +13,11 @@
 
 说明：特征名称按游戏内部编号对照得出，隐藏特征没有列出。职业、技能和志向没有收录。
 
-本页面为粉丝制作，与 EA 和 Maxis 无关。
+本页面为个人制作，与 EA 和 Maxis 无关。
 
 ## English
 
-A browsable directory of the premade NPCs in The Sims 4, read from a save file that holds only the premade Sims.
+A browsable directory of the premade NPCs in The Sims 4.
 
 - 364 Sims, 172 households, 26 worlds
 - Browse by world and household, with home lot, household funds and the in-game household bio
@@ -26,4 +26,4 @@ A browsable directory of the premade NPCs in The Sims 4, read from a save file t
 
 Notes: trait names are mapped from internal game IDs. Hidden traits are not shown. Careers, skills and aspirations are not included. The interface and data are in Simplified Chinese.
 
-Fan made. Not affiliated with EA or Maxis.
+Personal project. Not affiliated with EA or Maxis.
