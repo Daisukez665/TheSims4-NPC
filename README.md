@@ -1,5 +1,9 @@
 # The Sims 4 Premade NPC Directory · 模拟市民4 初始NPC图鉴
 
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fdaisukez665.github.io%2FTheSims4-NPC%2F&label=website)](https://daisukez665.github.io/TheSims4-NPC/)
+[![pages-build-deployment](https://github.com/Daisukez665/TheSims4-NPC/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/Daisukez665/TheSims4-NPC/actions/workflows/pages/pages-build-deployment)
+[![Last commit](https://img.shields.io/github/last-commit/Daisukez665/TheSims4-NPC)](https://github.com/Daisukez665/TheSims4-NPC/commits/main)
+
 https://daisukez665.github.io/TheSims4-NPC/
 
 [English](#english) | [中文](#中文)
