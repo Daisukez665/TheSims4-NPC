@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>初始NPC图鉴</title>
+<title>模拟人生4 NPC图鉴</title>
 <meta name="claude:search" content="模拟市民4存档里的初始NPC图鉴网站，有按家庭浏览、族谱图和信息表三种视图。按世界和家庭浏览所有预设模拟市民，附英文名和维基照片，可搜索中英文姓名、家庭和特征，点开每位模拟市民查看年龄、性别、特征与家人关系。白色界面配绿色钻石标志，风格类似游戏里的家庭管理界面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@ header{background:var(--card);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px}
 .gem{width:30px;height:auto;flex:none}
 h1{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0;font-weight:900}
-h1 small{display:block;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0}
+h1 small{display:block;font-size:.62em;font-weight:700;color:var(--mut);letter-spacing:0;margin-bottom:2px}
 .stats{display:flex;flex-wrap:wrap;gap:22px;margin-left:auto}
 .stats div{display:flex;align-items:baseline;gap:4px}
 .stats b{font-size:26px;line-height:1;font-weight:900;color:var(--grd)}
@@ -38,7 +38,7 @@ h1 small{display:block;font-size:13px;font-weight:500;color:var(--mut);letter-sp
         <polygon points="40,0 6,54 33,62" fill="#b6f28f"/><polygon points="40,0 33,62 74,54" fill="#5fd34a"/>
         <polygon points="6,54 33,62 40,132" fill="#47bf37"/><polygon points="33,62 74,54 40,132" fill="#25902a"/>
       </svg>
-      <h1><small>模拟市民4</small>初始NPC图鉴</h1>
+      <h1><small>模拟人生4</small>NPC图鉴</h1>
     </div>
     <div class="stats"><div><b id="nSims">…</b><span>位模拟市民</span></div><div><b id="nHH">…</b><span>户家庭</span></div><div><b id="nW">…</b><span>个世界</span></div></div>
   </div>
@@ -356,6 +356,28 @@ function open(id){
   $('dBody').scrollTop=0;
 }
 }
+</script>
+<!-- 返回主页按钮：只在单独打开这个页面时显示，在主页里打开时不显示 -->
+<a id="dz-home" href="https://daisukez665.github.io/" hidden
+   style="position:fixed;left:14px;bottom:14px;z-index:9999;padding:7px 14px;border-radius:999px;background:#d9622b;color:#fff;font:600 14px/1.2 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.18)"></a>
+<script>
+(function () {
+  var a = document.getElementById("dz-home");
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) return;
+  function cur() {
+    var l = (document.documentElement.lang || "").toLowerCase();
+    return l.indexOf("zh") === 0 ? "zh" : l.indexOf("fr") === 0 ? "fr" : "en";
+  }
+  var TXT = { zh: "← 返回主页", en: "← Home", fr: "← Accueil" };
+  function paint() { a.textContent = TXT[cur()]; }
+  paint();
+  a.hidden = false;
+  a.style.display = "inline-block";
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  a.addEventListener("click", function () { try { localStorage.setItem("lang", cur()); } catch (e) {} });
+})();
 </script>
 </body>
 </html>
