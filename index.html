@@ -17,6 +17,22 @@ button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- 访问统计（GoatCounter）：只记页面和按钮名称，不记玩家名字、存档内容和网址参数 -->
+<script>
+window.goatcounter = { no_onload: true, allow_frame: true, path: () => location.pathname };
+const gcWait = [];
+let gcReady = false;
+function gcStart() {
+  const g = window.goatcounter, base = g.get_data;
+  g.get_data = (v) => { const d = base(v); delete d.q; return d; };
+  gcReady = true; g.count(); gcWait.splice(0).forEach((e) => g.count(e));
+}
+function track(name, title) {
+  const e = { path: name, title: title || name, event: true };
+  try { if (gcReady) window.goatcounter.count(e); else if (gcWait.length < 20) gcWait.push(e); } catch (_) {}
+}
+</script>
+<script data-goatcounter="https://daisuk.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="gcStart()"></script>
 </head>
 <body>
 <style>
@@ -352,6 +368,7 @@ function open(id){
     tree(id)+(rows.length?`<h4>家人</h4><dl class="rel">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v.join('')}</dd>`).join('')}</dl>`:'')+
     (h.d?`<h4>家庭简介</h4><p class="desc">${esc(h.d)}</p>`:'')+
     (s.wk?`<h4>更多资料</h4><a class="wk" href="https://sims.fandom.com/wiki/${encodeURIComponent(s.wk)}" target="_blank" rel="noopener">在 The Sims Wiki 查看 ${esc(s.en)}</a>`:'');
+  track('npc-open-sim','NPC图鉴：查看人物');
   if(!$('dlg').open)$('dlg').showModal();
   $('dBody').scrollTop=0;
 }
