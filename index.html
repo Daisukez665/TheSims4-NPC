@@ -217,7 +217,7 @@ const avc=s=>pet(s)?'pet':s.s;
 const sexT=s=>s.s==='M'?'男':s.s==='F'?'女':'';
 const sub=s=>[s.a,pet(s)?s.sp:sexT(s)].filter(Boolean).join(' · ');
 
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('loading').textContent='数据载入失败，请确认 data.json 和本页面在同一目录。'});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('loading').textContent='数据载入失败，请确认 data.json 和本页面在同一目录。'});
 
 function init(){
   const sims=Object.values(D.sims);
