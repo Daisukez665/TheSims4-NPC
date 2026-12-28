@@ -80,7 +80,7 @@ h1 small{display:block;font-size:.62em;font-weight:700;color:var(--mut);letter-s
 <div class="bar">
   <div class="views" id="views" role="tablist"><button data-v="families">按家庭浏览</button><button data-v="tree">族谱</button><button data-v="table">信息表</button></div>
   <div class="ctl">
-    <input type="search" id="q" placeholder="搜索姓名、家庭、特征、职业、抱负或技能" aria-label="搜索">
+    <input type="search" id="q" placeholder="搜索姓名、家庭、特征、职业、技能或鬼魂、转世" aria-label="搜索">
     <select id="age" aria-label="年龄"><option value="">全部年龄</option><option>老年</option><option>成年</option><option>青年</option><option>青少年</option><option>儿童</option><option>幼儿</option><option>婴儿</option><option>新生儿</option></select>
     <select id="sp" aria-label="种类"><option value="">全部种类</option><option>人类</option><option>猫</option><option>狗</option><option>小型犬</option><option>马</option></select>
     <select id="tr" aria-label="特征"><option value="">全部特征</option></select>
@@ -186,6 +186,9 @@ dialog::backdrop{background:rgba(20,28,22,.5)}
 .skr span:last-child{text-align:right;color:var(--mut);font-size:13px}
 .tag.j{background:color-mix(in srgb,#e7a92e 20%,var(--card))}
 .tag small{color:var(--mut);margin-left:4px}
+.tag.o{background:color-mix(in srgb,#8a6bd1 18%,var(--card));color:light-dark(#5b3fa8,#c9b6ff);font-weight:500}
+.lore{margin:8px 0 0;font-size:14px;line-height:1.7;color:var(--mut)}
+.ob{display:inline-block;margin-top:2px;padding:0 6px;border-radius:8px;font-size:11px;background:color-mix(in srgb,#8a6bd1 18%,var(--card));color:light-dark(#5b3fa8,#c9b6ff)}
 .tree{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0 2px;overflow-x:auto}
 .gen{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;position:relative;width:100%}
 .gl{width:100%;text-align:center;font-size:12px;color:var(--mut);margin:2px 0 6px}
@@ -203,7 +206,7 @@ dialog::backdrop{background:rgba(20,28,22,.5)}
 </style>
 <dialog id="dlg"><div class="dh"><div class="av" id="dAv"></div><div><h3 id="dName"></h3><p class="en"><a id="dEn" target="_blank" rel="noopener"></a></p><p id="dSub"></p></div><button class="x" id="dX" aria-label="关闭">×</button></div><div class="db" id="dBody"></div></dialog>
 
-<footer><div class="wrap">数据读取自模拟市民4存档文件。特征、职业、抱负和技能按游戏内部编号对照中文名称，未能识别的没有列出。英文名和照片来自 <a href="https://sims.fandom.com/wiki/The_Sims_Wiki" style="color:inherit">The Sims Wiki</a>，图片版权归 EA 所有。本页面为个人制作，与 EA 和 Maxis 无关。</div></footer>
+<footer><div class="wrap">数据读取自模拟市民4存档文件。特征、职业、抱负、技能和特殊身份按游戏内部编号对照中文名称，未能识别的没有列出。英文名和照片来自 <a href="https://sims.fandom.com/wiki/The_Sims_Wiki" style="color:inherit">The Sims Wiki</a>，图片版权归 EA 所有。本页面为个人制作，与 EA 和 Maxis 无关。</div></footer>
 
 <script>
 {
@@ -248,7 +251,7 @@ function setView(v){V=['tree','table'].includes(v)?v:'families';for(const b of $
 
 function match(s,h,q,age,sp,tr){
   if(age&&s.a!==age)return false;if(sp&&s.sp!==sp)return false;if(tr&&!s.t.includes(tr))return false;
-  if(q&&!(s.n+s.f+s.l+(s.en||'')+h.n+h.lot+s.t.join('')+(s.job||[]).map(j=>j[0]).join('')+(s.asp||[]).join('')+(s.sk||[]).map(k=>k[0]).join('')).toLowerCase().includes(q))return false;
+  if(q&&!(s.n+s.f+s.l+(s.en||'')+h.n+h.lot+s.t.join('')+(s.job||[]).map(j=>j[0]).join('')+(s.asp||[]).join('')+(s.sk||[]).map(k=>k[0]).join('')+(s.oc||[]).join('')).toLowerCase().includes(q))return false;
   return true;
 }
 
@@ -290,7 +293,7 @@ function renderTable(){
   const th=(t,k)=>k?`<th class="so" data-k="${k}">${t}${SORT[0]===k?(SORT[1]>0?' ▲':' ▼'):''}</th>`:`<th>${t}</th>`;
   const body=rows.map(([id,s])=>{const h=D.hh[s.h]||{};const w=D.worlds[wi[wOf(id)]];const [mc,mt]=marital(s);
     const ppl=[[s.sp_,'配偶'],[s.fi&&s.fi!==s.sp_?s.fi:null,'未婚夫妻'],...(s.lv||[]).filter(x=>x!==s.sp_&&x!==s.fi).map(x=>[x,'恋人'])].filter(([x])=>D.sims[x]);
-    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small></span></button></td><td>${pet(s)?esc(s.sp):sexT(s)}</td><td>${esc(s.a)}</td><td>${esc(h.n||'')}</td><td>${w&&w.id!=='none'?esc(w.name):'无'}</td><td>${esc(h.lot||'')}</td><td>${(s.job||[]).map(j=>esc(j[0])+(j[1]?` <small class="r">${j[1]}级</small>`:'')).join('<br>')}</td><td>${s.asp?esc(s.asp[0]):''}</td><td>${(s.sk||[]).map(k=>`${esc(k[0])} <small class="r">${k[1]}</small>`).join('<br>')}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}${ppl.map(([x,r])=>(r==='恋人'?'<small class="r">恋人</small>':'')+lk(x)).join('')}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
+    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small>${(s.oc||[]).map(t=>`<span class="ob">${esc(t.replace('（死因：',' · ').replace('）',''))}</span> `).join('')}</span></button></td><td>${pet(s)?esc(s.sp):sexT(s)}</td><td>${esc(s.a)}</td><td>${esc(h.n||'')}</td><td>${w&&w.id!=='none'?esc(w.name):'无'}</td><td>${esc(h.lot||'')}</td><td>${(s.job||[]).map(j=>esc(j[0])+(j[1]?` <small class="r">${j[1]}级</small>`:'')).join('<br>')}</td><td>${s.asp?esc(s.asp[0]):''}</td><td>${(s.sk||[]).map(k=>`${esc(k[0])} <small class="r">${k[1]}</small>`).join('<br>')}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}${ppl.map(([x,r])=>(r==='恋人'?'<small class="r">恋人</small>':'')+lk(x)).join('')}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
   $('main').innerHTML=rows.length?`<div class="tnav"><p class="cnt" style="margin:0">共 ${rows.length} 位模拟市民。点表头可以排序，点名字可以查看详情。</p></div><div class="tbl"><table><colgroup>${Array.from({length:15},(_,i)=>`<col class="c${i+1}">`).join('')}</colgroup><thead><tr>${th('姓名','n')}${th('性别','x')}${th('年龄','a')}${th('家庭','h')}${th('城镇','w')}${th('住址')}${th('职业','j')}${th('抱负','p')}${th('技能')}${th('父母')}${th('兄弟姐妹')}${th('子女')}${th('婚恋 · 配偶','m')}${th('前任')}${th('暧昧')}</tr></thead><tbody>${body}</tbody></table></div>`:'<p class="empty">没有符合条件的模拟市民。</p>';
 }
 
@@ -373,6 +376,7 @@ function open(id){
     .map(([k,ids])=>[k,ids.filter(Boolean).map(lk).filter(Boolean)]).filter(r=>r[1].length);
   $('dBody').innerHTML=
     `<h4>特征</h4><div class="tags">${s.t.length?s.t.map(t=>`<span class="tag t">${esc(t)}</span>`).join(''):'<span class="tag">未识别</span>'}</div>`+
+    (s.oc?`<h4>特殊身份</h4><div class="tags">${s.oc.map(t=>`<span class="tag o">${esc(t)}</span>`).join('')}</div>${s.lore?`<p class="lore">${esc(s.lore)}</p>`:''}`:'')+
     `<h4>职业与抱负</h4><div class="tags">${(s.job||[]).map(j=>`<span class="tag j">${esc(j[0])}${j[1]?`<small>${j[1]} 级</small>`:''}</span>`).join('')||'<span class="tag">无职业</span>'}${s.asp?`<span class="tag">抱负：${esc(s.asp[0])}${s.asp[1]?`<small>${esc(s.asp[1])}</small>`:''}</span>`:''}</div>`+
     (s.sk?`<h4>初始技能</h4><div class="sks">${s.sk.map(k=>`<div class="skr"><span>${esc(k[0])}</span><i><b style="width:${k[1]/k[2]*100}%"></b></i><span>${k[1]}/${k[2]}</span></div>`).join('')}</div>`:'')+
     `<h4>基本信息</h4><div class="tags">${[s.a,pet(s)?s.sp:sexT(s),h.lot?'住在'+h.lot:''].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`+
