@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>模拟人生4 NPC图鉴</title>
-<meta name="claude:search" content="模拟市民4存档里的初始NPC图鉴网站，有按家庭浏览、族谱图和信息表三种视图。按世界和家庭浏览所有预设模拟市民，附英文名和维基照片，可搜索中英文姓名、家庭和特征，点开每位模拟市民查看年龄、性别、特征与家人关系。白色界面配绿色钻石标志，风格类似游戏里的家庭管理界面。">
+<meta name="claude:search" content="模拟市民4存档里的初始NPC图鉴网站，中英双语，有按家庭浏览、族谱图和信息表三种视图。按世界和家庭浏览所有预设模拟市民，附英文名和维基照片，可搜索中英文姓名、家庭和特征，点开每位模拟市民查看年龄、性别、特征与家人关系。白色界面配绿色钻石标志，风格类似游戏里的家庭管理界面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +45,8 @@ h1 small{display:block;font-size:.62em;font-weight:700;color:var(--mut);letter-s
 .stats{display:flex;flex-wrap:wrap;gap:22px;margin-left:auto}
 .stats div{display:flex;align-items:baseline;gap:4px}
 .stats b{font-size:26px;line-height:1;font-weight:900;color:var(--grd)}
+.lang{align-self:center;height:36px;padding:0 14px;border:2px solid var(--line);border-radius:18px;background:var(--bg);cursor:pointer;font-size:14px;font-weight:700}
+.lang:hover{border-color:var(--gr)}
 .stats span{font-size:14px;color:var(--mut)}
 </style>
 <header>
@@ -54,9 +56,9 @@ h1 small{display:block;font-size:.62em;font-weight:700;color:var(--mut);letter-s
         <polygon points="40,0 6,54 33,62" fill="#b6f28f"/><polygon points="40,0 33,62 74,54" fill="#5fd34a"/>
         <polygon points="6,54 33,62 40,132" fill="#47bf37"/><polygon points="33,62 74,54 40,132" fill="#25902a"/>
       </svg>
-      <h1><small>模拟人生4</small>NPC图鉴</h1>
+      <h1><small id="h1s">模拟人生4</small><span id="h1t">NPC图鉴</span></h1>
     </div>
-    <div class="stats"><div><b id="nSims">…</b><span>位模拟市民</span></div><div><b id="nHH">…</b><span>户家庭</span></div><div><b id="nW">…</b><span>个世界</span></div></div>
+    <div class="stats"><div><b id="nSims">…</b><span id="lS">位模拟市民</span></div><div><b id="nHH">…</b><span id="lH">户家庭</span></div><div><b id="nW">…</b><span id="lW">个世界</span></div><button id="lang" class="lang" type="button">English</button></div>
   </div>
 </header>
 
@@ -84,7 +86,7 @@ h1 small{display:block;font-size:.62em;font-weight:700;color:var(--mut);letter-s
     <select id="age" aria-label="年龄"><option value="">全部年龄</option><option>老年</option><option>成年</option><option>青年</option><option>青少年</option><option>儿童</option><option>幼儿</option><option>婴儿</option><option>新生儿</option></select>
     <select id="sp" aria-label="种类"><option value="">全部种类</option><option>人类</option><option>猫</option><option>狗</option><option>小型犬</option><option>马</option></select>
     <select id="tr" aria-label="特征"><option value="">全部特征</option></select>
-    <label class="tog"><input type="checkbox" id="bio">只看有简介的家庭</label>
+    <label class="tog"><input type="checkbox" id="bio"><span id="bioL">只看有简介的家庭</span></label>
   </div>
   <nav class="worlds" id="worlds" aria-label="世界"></nav>
 </div>
@@ -126,11 +128,11 @@ main{padding:28px 0 60px}
 .tnav p{margin:0 auto 0 0}
 .tnav button{width:44px;height:36px;border:1px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;font-size:16px}
 .tnav button:hover{border-color:var(--gr)}
-.tbl table{border-collapse:collapse;width:100%;min-width:1550px;table-layout:fixed;font-size:13px}
-.tbl col.c1{width:150px}.tbl col.c2{width:46px}.tbl col.c3{width:56px}.tbl col.c4{width:100px}.tbl col.c5{width:76px}.tbl col.c6{width:100px}.tbl col.c7{width:100px}.tbl col.c8{width:96px}.tbl col.c9{width:96px}.tbl col.c10,.tbl col.c11,.tbl col.c12{width:110px}.tbl col.c13{width:120px}.tbl col.c14,.tbl col.c15{width:90px}
+.tbl table{border-collapse:collapse;width:100%;min-width:1580px;table-layout:fixed;font-size:13px}
+.tbl col.c1{width:150px}.tbl col.c2{width:46px}.tbl col.c3{width:56px}.tbl col.c4{width:100px}.tbl col.c5{width:100px}.tbl col.c6{width:100px}.tbl col.c7{width:100px}.tbl col.c8{width:96px}.tbl col.c9{width:96px}.tbl col.c10,.tbl col.c11,.tbl col.c12{width:110px}.tbl col.c13{width:120px}.tbl col.c14,.tbl col.c15{width:90px}
 .tbl th{background:var(--chip);text-align:left;font-weight:700;padding:8px 6px;font-size:12px;line-height:1.3;vertical-align:bottom}
 .tbl th.so{cursor:pointer}.tbl th.so:hover{color:var(--grd)}
-.tbl td{padding:6px 6px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4;overflow-wrap:anywhere}
+.tbl td{padding:6px 6px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4;overflow-wrap:break-word}
 .tbl td .lk{display:block;margin:0;padding:1px 0;font-size:13px;text-align:left}
 .tbl td small.r{color:var(--mut);font-size:12px;margin-right:2px}
 .tbl tr:hover td{background:color-mix(in srgb,var(--gr) 6%,transparent)}
@@ -206,33 +208,68 @@ dialog::backdrop{background:rgba(20,28,22,.5)}
 </style>
 <dialog id="dlg"><div class="dh"><div class="av" id="dAv"></div><div><h3 id="dName"></h3><p class="en"><a id="dEn" target="_blank" rel="noopener"></a></p><p id="dSub"></p></div><button class="x" id="dX" aria-label="关闭">×</button></div><div class="db" id="dBody"></div></dialog>
 
-<footer><div class="wrap">数据读取自模拟市民4存档文件。特征、职业、抱负、技能和特殊身份按游戏内部编号对照中文名称，未能识别的没有列出。英文名和照片来自 <a href="https://sims.fandom.com/wiki/The_Sims_Wiki" style="color:inherit">The Sims Wiki</a>，图片版权归 EA 所有。本页面为个人制作，与 EA 和 Maxis 无关。</div></footer>
+<footer><div class="wrap" id="foot">数据读取自模拟市民4存档文件。特征、职业、抱负、技能和特殊身份按游戏内部编号对照中文名称，未能识别的没有列出。英文名和照片来自 <a href="https://sims.fandom.com/wiki/The_Sims_Wiki" style="color:inherit">The Sims Wiki</a>，图片版权归 EA 所有。本页面为个人制作，与 EA 和 Maxis 无关。</div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D,W='all',V='families',SORT=['w',1],FAM=null,COMPS=null;
+let L=(()=>{let v=null;const q=new URLSearchParams(location.search).get('lang');if(q){v=q;try{localStorage.setItem('lang',q.toLowerCase().startsWith('zh')?'zh':'en')}catch(e){}}else{try{v=localStorage.getItem('lang')}catch(e){}}if(v)return v.toLowerCase().startsWith('zh')?'zh':'en';return (navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en'})();
+const T=(z,e)=>L==='en'?e:z;
+document.documentElement.lang=T('zh-CN','en');
 const AO={'老年':0,'成年':1,'青年':2,'青少年':3,'儿童':4,'幼儿':5,'婴儿':6,'新生儿':7,'':8};
-const pet=s=>s.sp!=='人类';
+const pet=s=>!s.hu;
 const ini=s=>esc([...s.f||s.n][0]||'?')+(s.img?`<img src="${esc(s.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'');
 const avc=s=>pet(s)?'pet':s.s;
-const sexT=s=>s.s==='M'?'男':s.s==='F'?'女':'';
+const sexT=s=>s.s==='M'?T('男','Male'):s.s==='F'?T('女','Female'):'';
 const sub=s=>[s.a,pet(s)?s.sp:sexT(s)].filter(Boolean).join(' · ');
 
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('loading').textContent='数据载入失败，请确认 data.json 和本页面在同一目录。'});
+function localize(){
+  const I=D.i18n||{},m=(d,x)=>(d&&d[x])||x;
+  for(const s of Object.values(D.sims)){s.hu=s.sp==='人类';s.ao=AO[s.a]??8;s.zn=s.n;s.wn=s.en||'';
+    if(L!=='en')continue;
+    if(s.en){s.n=s.en;s.f=s.en;s.l=s.en.split(' ').slice(-1)[0]}s.en=s.zn;
+    s.a=m(I.age,s.a);s.sp=m(I.species,s.sp);s.t=s.t.map(t=>m(I.trait,t));
+    if(s.job)s.job=s.job.map(j=>[m(I.job,j[0]),j[1]]);
+    if(s.asp)s.asp=[s.asp[1]||s.asp[0],s.asp[0]];
+    if(s.sk)s.sk=s.sk.map(k=>[m(I.skill,k[0]),k[1],k[2]]);
+    if(s.oc)s.oc=s.oc.map(o=>m(I.oc,o));
+    if(s.lore)s.lore=s.loe||'';}
+  if(L==='en'){for(const h of Object.values(D.hh)){h.n=h.ne||h.n;h.lot=h.le||'';h.d=h.de||''}
+    for(const w of D.worlds)w.name=m(I.world,w.name);}
+}
+function statics(){
+  document.title=T('模拟人生4 NPC图鉴','The Sims 4 NPC Directory');
+  const set=(id,z,e)=>{const el=$(id);if(el)el.textContent=T(z,e)};
+  set('h1s','模拟人生4','The Sims 4');set('h1t','NPC图鉴','NPC Directory');
+  set('lS','位模拟市民','Sims');set('lH','户家庭','households');set('lW','个世界','worlds');
+  set('bioL','只看有简介的家庭','Only households with a bio');set('loading','正在载入存档数据…','Loading save data…');
+  $('lang').textContent=T('English','中文');$('lang').setAttribute('aria-label',T('Switch to English','切换到中文'));
+  const vb=$('views').children;vb[0].textContent=T('按家庭浏览','By household');vb[1].textContent=T('族谱','Family trees');vb[2].textContent=T('信息表','Table');
+  $('q').placeholder=T('搜索姓名、家庭、特征、职业、技能或鬼魂、转世','Search names, households, traits, careers, skills, ghosts…');
+  $('dX').setAttribute('aria-label',T('关闭','Close'));
+  if(L==='en')$('foot').innerHTML='Data read from a The Sims 4 save file. Traits, careers, aspirations, skills and special states are matched from internal game IDs, and unrecognised ones are not listed. English household names, lots and bios are the game’s own English text. English names and photos come from <a href="https://sims.fandom.com/wiki/The_Sims_Wiki" style="color:inherit">The Sims Wiki</a>, and images are © EA. A personal project, not affiliated with EA or Maxis.';
+}
+statics();
+$('lang').addEventListener('click',()=>{const n=L==='en'?'zh':'en';try{localStorage.setItem('lang',n)}catch(e){}const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',n);location.href=u.toString()}else location.reload()});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;localize();init()}).catch(()=>{$('loading').textContent=T('数据载入失败，请确认 data.json 和本页面在同一目录。','Could not load data. Make sure data.json is in the same folder as this page.')});
 
 function init(){
   const sims=Object.values(D.sims);
   $('nSims').textContent=sims.length;$('nHH').textContent=Object.keys(D.hh).length;$('nW').textContent=D.worlds.filter(w=>w.id!=='none').length;
+  const I=D.i18n||{},lo=(d,x)=>L==='en'?((d&&d[x])||x):x;
+  $('age').innerHTML=`<option value="">${T('全部年龄','All ages')}</option>`+['老年','成年','青年','青少年','儿童','幼儿','婴儿','新生儿'].map(a=>`<option>${esc(lo(I.age,a))}</option>`).join('');
+  $('sp').innerHTML=`<option value="">${T('全部种类','All species')}</option>`+['人类','猫','狗','小型犬','马'].map(a=>`<option>${esc(lo(I.species,a))}</option>`).join('');
+  $('tr').options[0].textContent=T('全部特征','All traits');
   const tc={};sims.forEach(s=>s.t.forEach(t=>tc[t]=(tc[t]||0)+1));
-  $('tr').insertAdjacentHTML('beforeend',Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<option value="${esc(t)}">${esc(t)}（${n}）</option>`).join(''));
+  $('tr').insertAdjacentHTML('beforeend',Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<option value="${esc(t)}">${esc(t)}${T('（'+n+'）',' ('+n+')')}</option>`).join(''));
   ['q','age','sp','tr','bio'].forEach(id=>$(id).addEventListener('input',render));
   $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.v==='families'?'':b.dataset.v;setView(b.dataset.v)});
   addEventListener('hashchange',()=>setView(location.hash.slice(1)||'families'));
   $('worlds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;W=b.dataset.w;render();scrollTo({top:$('main').offsetTop-130,behavior:'smooth'})});
   $('main').addEventListener('click',e=>{
-    const m=e.target.closest('.more');if(m){const p=m.previousElementSibling;p.classList.toggle('clip');m.textContent=p.classList.contains('clip')?'展开全文':'收起';return}
+    const m=e.target.closest('.more');if(m){const p=m.previousElementSibling;p.classList.toggle('clip');m.textContent=p.classList.contains('clip')?T('展开全文','Read more'):T('收起','Show less');return}
     const so=e.target.closest('th.so');if(so){const k=so.dataset.k;SORT=[k,SORT[0]===k?-SORT[1]:1];render();return}
     const sx=e.target.closest('[data-sx]');if(sx){const t=document.querySelector('.tbl');t.scrollBy({left:sx.dataset.sx*t.clientWidth*.6,behavior:'smooth'});return}
     const fb=e.target.closest('.fams button');if(fb){FAM=+fb.dataset.f;render();return}
@@ -251,7 +288,7 @@ function setView(v){V=['tree','table'].includes(v)?v:'families';for(const b of $
 
 function match(s,h,q,age,sp,tr){
   if(age&&s.a!==age)return false;if(sp&&s.sp!==sp)return false;if(tr&&!s.t.includes(tr))return false;
-  if(q&&!(s.n+s.f+s.l+(s.en||'')+h.n+h.lot+s.t.join('')+(s.job||[]).map(j=>j[0]).join('')+(s.asp||[]).join('')+(s.sk||[]).map(k=>k[0]).join('')+(s.oc||[]).join('')).toLowerCase().includes(q))return false;
+  if(q&&!(s.n+s.f+s.l+(s.en||'')+h.n+h.lot+s.t.join('')+(s.job||[]).map(j=>j[0]).join('')+(s.asp||[]).join('')+(s.sk||[]).map(k=>k[0]).join('')+(s.oc||[]).join('')+(s.zn||'')+(s.wn||'')).toLowerCase().includes(q))return false;
   return true;
 }
 
@@ -259,7 +296,7 @@ function render(){
   if(V==='table')return renderTable();if(V==='tree')return renderTree();
   const q=$('q').value.trim().toLowerCase(),age=$('age').value,sp=$('sp').value,tr=$('tr').value,bio=$('bio').checked;
   const filt=age||sp||tr||q;
-  let html='',navs=[`<button data-w="all" aria-pressed="${W==='all'}">全部世界</button>`];
+  let html='',navs=[`<button data-w="all" aria-pressed="${W==='all'}">${T('全部世界','All worlds')}</button>`];
   for(const w of D.worlds){
     const cards=[];
     for(const hid of w.hh){
@@ -271,30 +308,30 @@ function render(){
     navs.push(`<button data-w="${w.id}" aria-pressed="${W===w.id}">${esc(w.name)}<i>${cards.length}</i></button>`);
     if(!cards.length||(W!=='all'&&W!==w.id))continue;
     const n=cards.length;
-    html+=`<section class="wsec"><h2>${esc(w.name)}</h2><p>${n} 户家庭${w.id==='none'?'，存档里没有分配住宅的城镇居民':''}</p><div class="grid">${cards.join('')}</div></section>`;
+    html+=`<section class="wsec"><h2>${esc(w.name)}</h2><p>${T(n+' 户家庭',n+(n===1?' household':' households'))}${w.id==='none'?T('，存档里没有分配住宅的城镇居民','. Townies with no home lot in the save'):''}</p><div class="grid">${cards.join('')}</div></section>`;
   }
   $('worlds').innerHTML=navs.join('');
-  $('main').innerHTML=html||'<p class="empty">没有符合条件的模拟市民。</p>';
+  $('main').innerHTML=html||`<p class="empty">${T('没有符合条件的模拟市民。','No Sims match these filters.')}</p>`;
 }
 
-function navW(counts){$('worlds').innerHTML=[`<button data-w="all" aria-pressed="${W==='all'}">全部世界</button>`,...D.worlds.map(w=>`<button data-w="${w.id}" aria-pressed="${W===w.id}">${esc(w.name)}<i>${counts[w.id]||0}</i></button>`)].join('')}
+function navW(counts){$('worlds').innerHTML=[`<button data-w="all" aria-pressed="${W==='all'}">${T('全部世界','All worlds')}</button>`,...D.worlds.map(w=>`<button data-w="${w.id}" aria-pressed="${W===w.id}">${esc(w.name)}<i>${counts[w.id]||0}</i></button>`)].join('')}
 function filters(){return{q:$('q').value.trim().toLowerCase(),age:$('age').value,sp:$('sp').value,tr:$('tr').value}}
 const wOf=id=>(D.hh[D.sims[id].h]||{}).w;
 const links=ids=>(ids||[]).filter(x=>D.sims[x]).map(lk).join('');
-function marital(s){if(pet(s))return['','—'];if(s.sp_)return['m','已婚'];if(s.fi)return['l','订婚'];return['s','单身']}
+function marital(s){if(pet(s))return['','—'];if(s.sp_)return['m',T('已婚','Married')];if(s.fi)return['l',T('订婚','Engaged')];return['s',T('单身','Single')]}
 
 function renderTable(){
   const f=filters();const counts={};
   let rows=Object.entries(D.sims).filter(([id,s])=>{const h=D.hh[s.h]||{n:'',lot:''};if(!match(s,h,f.q,f.age,f.sp,f.tr))return false;const w=wOf(id);counts[w]=(counts[w]||0)+1;return W==='all'||W===w});
   navW(counts);
   const wi=Object.fromEntries(D.worlds.map((w,i)=>[w.id,i]));
-  const key={j:([,s])=>(s.job||[[' ']])[0][0],p:([,s])=>s.asp?s.asp[0]:'\uffff',x:([,s])=>pet(s)?s.sp:sexT(s),n:([,s])=>s.n,a:([,s])=>AO[s.a],w:([id,s])=>wi[wOf(id)]*1000+(D.worlds[wi[wOf(id)]].hh.indexOf(s.h)),h:([,s])=>(D.hh[s.h]||{}).n||'',m:([,s])=>marital(s)[1]};
-  const k=key[SORT[0]];rows.sort((a,b)=>{const x=k(a),y=k(b);return (x<y?-1:x>y?1:AO[a[1].a]-AO[b[1].a])*SORT[1]});
+  const key={j:([,s])=>(s.job||[[' ']])[0][0],p:([,s])=>s.asp?s.asp[0]:'\uffff',x:([,s])=>pet(s)?s.sp:sexT(s),n:([,s])=>s.n,a:([,s])=>s.ao,w:([id,s])=>wi[wOf(id)]*1000+(D.worlds[wi[wOf(id)]].hh.indexOf(s.h)),h:([,s])=>(D.hh[s.h]||{}).n||'',m:([,s])=>marital(s)[1]};
+  const k=key[SORT[0]];rows.sort((a,b)=>{const x=k(a),y=k(b);return (x<y?-1:x>y?1:a[1].ao-b[1].ao)*SORT[1]});
   const th=(t,k)=>k?`<th class="so" data-k="${k}">${t}${SORT[0]===k?(SORT[1]>0?' ▲':' ▼'):''}</th>`:`<th>${t}</th>`;
   const body=rows.map(([id,s])=>{const h=D.hh[s.h]||{};const w=D.worlds[wi[wOf(id)]];const [mc,mt]=marital(s);
-    const ppl=[[s.sp_,'配偶'],[s.fi&&s.fi!==s.sp_?s.fi:null,'未婚夫妻'],...(s.lv||[]).filter(x=>x!==s.sp_&&x!==s.fi).map(x=>[x,'恋人'])].filter(([x])=>D.sims[x]);
-    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small>${(s.oc||[]).map(t=>`<span class="ob">${esc(t.replace('（死因：',' · ').replace('）',''))}</span> `).join('')}</span></button></td><td>${pet(s)?esc(s.sp):sexT(s)}</td><td>${esc(s.a)}</td><td>${esc(h.n||'')}</td><td>${w&&w.id!=='none'?esc(w.name):'无'}</td><td>${esc(h.lot||'')}</td><td>${(s.job||[]).map(j=>esc(j[0])+(j[1]?` <small class="r">${j[1]}级</small>`:'')).join('<br>')}</td><td>${s.asp?esc(s.asp[0]):''}</td><td>${(s.sk||[]).map(k=>`${esc(k[0])} <small class="r">${k[1]}</small>`).join('<br>')}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}${ppl.map(([x,r])=>(r==='恋人'?'<small class="r">恋人</small>':'')+lk(x)).join('')}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
-  $('main').innerHTML=rows.length?`<div class="tnav"><p class="cnt" style="margin:0">共 ${rows.length} 位模拟市民。点表头可以排序，点名字可以查看详情。</p></div><div class="tbl"><table><colgroup>${Array.from({length:15},(_,i)=>`<col class="c${i+1}">`).join('')}</colgroup><thead><tr>${th('姓名','n')}${th('性别','x')}${th('年龄','a')}${th('家庭','h')}${th('城镇','w')}${th('住址')}${th('职业','j')}${th('抱负','p')}${th('技能')}${th('父母')}${th('兄弟姐妹')}${th('子女')}${th('婚恋 · 配偶','m')}${th('前任')}${th('暧昧')}</tr></thead><tbody>${body}</tbody></table></div>`:'<p class="empty">没有符合条件的模拟市民。</p>';
+    const ppl=[[s.sp_,'sp'],[s.fi&&s.fi!==s.sp_?s.fi:null,'fi'],...(s.lv||[]).filter(x=>x!==s.sp_&&x!==s.fi).map(x=>[x,'lv'])].filter(([x])=>D.sims[x]);
+    return `<tr><td><button class="who" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc(s.en||'')}</small>${(s.oc||[]).map(t=>`<span class="ob">${esc(t.replace('（死因：',' · ').replace('）',''))}</span> `).join('')}</span></button></td><td>${pet(s)?esc(s.sp):sexT(s)}</td><td>${esc(s.a)}</td><td>${esc(h.n||'')}</td><td>${w&&w.id!=='none'?esc(w.name):T('无','None')}</td><td>${esc(h.lot||'')}</td><td>${(s.job||[]).map(j=>esc(j[0])+(j[1]?` <small class="r">${T(j[1]+'级','L'+j[1])}</small>`:'')).join('<br>')}</td><td>${s.asp?esc(s.asp[0]):''}</td><td>${(s.sk||[]).map(k=>`${esc(k[0])} <small class="r">${k[1]}</small>`).join('<br>')}</td><td>${links([s.m,s.p])}</td><td>${links(s.sib)}</td><td>${links(s.c)}</td><td>${mc?`<span class="st ${mc}">${mt}</span>`:mt}${ppl.map(([x,r])=>(r==='lv'?`<small class="r">${T('恋人','partner')}</small>`:'')+lk(x)).join('')}</td><td>${links(s.ex)}</td><td>${links(s.cr)}</td></tr>`}).join('');
+  $('main').innerHTML=rows.length?`<div class="tnav"><p class="cnt" style="margin:0">${T(`共 ${rows.length} 位模拟市民。点表头可以排序，点名字可以查看详情。`,`${rows.length} Sim${rows.length===1?'':'s'}. Click a column header to sort, or a name for details.`)}</p></div><div class="tbl"><table><colgroup>${Array.from({length:15},(_,i)=>`<col class="c${i+1}">`).join('')}</colgroup><thead><tr>${th(T('姓名','Name'),'n')}${th(T('性别','Gender'),'x')}${th(T('年龄','Age'),'a')}${th(T('家庭','Household'),'h')}${th(T('城镇','World'),'w')}${th(T('住址','Lot'))}${th(T('职业','Career'),'j')}${th(T('抱负','Aspiration'),'p')}${th(T('技能','Skills'))}${th(T('父母','Parents'))}${th(T('兄弟姐妹','Siblings'))}${th(T('子女','Children'))}${th(T('婚恋 · 配偶','Status · Spouse'),'m')}${th(T('前任','Exes'))}${th(T('暧昧','Romantic interest'))}</tr></thead><tbody>${body}</tbody></table></div>`:`<p class="empty">${T('没有符合条件的模拟市民。','No Sims match these filters.')}</p>`;
 }
 
 function comps(){if(COMPS)return COMPS;const S=D.sims,adj={};const ln=(a,b)=>{if(!S[a]||!S[b])return;(adj[a]||=new Set).add(b);(adj[b]||=new Set).add(a)};
@@ -305,7 +342,7 @@ function comps(){if(COMPS)return COMPS;const S=D.sims,adj={};const ln=(a,b)=>{if
     const ln2={};c.forEach(x=>{const l=S[x].l||S[x].n;ln2[l]=(ln2[l]||0)+1});
     const name=Object.entries(ln2).sort((a,b)=>b[1]-a[1])[0][0];
     const wc={};c.forEach(x=>{const w=wOf(x);wc[w]=(wc[w]||0)+1});const w=Object.entries(wc).sort((a,b)=>b[1]-a[1])[0][0];
-    out.push({ids:c,name:name+'家族',w})}
+    out.push({ids:c,name:T(name+'家族',name+' family'),w})}
   out.sort((a,b)=>b.ids.length-a.ids.length);return COMPS=out}
 
 function renderTree(){
@@ -314,7 +351,7 @@ function renderTree(){
   const filt=f.q||f.age||f.sp||f.tr;
   const list=C.map((c,i)=>({c,i,h:filt?c.ids.filter(hit):[]})).filter(x=>(!filt||x.h.length)&&(counts[x.c.w]=(counts[x.c.w]||0)+1)&&(W==='all'||W===x.c.w));
   navW(counts);
-  if(!list.length){$('main').innerHTML='<p class="empty">没有符合条件的家族。</p>';return}
+  if(!list.length){$('main').innerHTML=`<p class="empty">${T('没有符合条件的家族。','No families match these filters.')}</p>`;return}
   if(!list.some(x=>x.i===FAM))FAM=list[0].i;
   const cur=list.find(x=>x.i===FAM),c=cur.c,S=D.sims,ids=new Set(c.ids);
   const gen={};c.ids.forEach(x=>gen[x]=0);
@@ -327,7 +364,7 @@ function renderTree(){
   const hs=new Set(cur.h);
   const html=rows.map(units=>`<div class="ft-row">${units.map(u=>`<div class="ft-u">${u.map(x=>nd(x).replace('class="nd','class="nd'+(hs.has(x)?' hit':''))).join('')}</div>`).join('')}</div>`).join('');
   $('main').innerHTML=`<div class="fams">${list.map(x=>`<button data-f="${x.i}" aria-pressed="${x.i===FAM}">${esc(x.c.name)}<i>${x.c.ids.length}</i></button>`).join('')}</div>
-  <div class="ftw"><h3 style="margin:0;font-size:22px">${esc(c.name)}</h3><p class="cnt">${c.ids.length} 位成员，${G.length} 代。粉色实线连接夫妻，粉色虚线连接恋人，灰绿色线连接父母和子女，点头像查看详情。</p></div>
+  <div class="ftw"><h3 style="margin:0;font-size:22px">${esc(c.name)}</h3><p class="cnt">${T(`${c.ids.length} 位成员，${G.length} 代。粉色实线连接夫妻，粉色虚线连接恋人，灰绿色线连接父母和子女，点头像查看详情。`,`${c.ids.length} members, ${G.length} generations. Solid pink lines join spouses, dashed pink lines join partners, and grey-green lines join parents and children. Click a portrait for details.`)}</p></div>
   <div class="ft" id="ft"><div class="ft-in" id="ftin">${html}<svg id="ftsvg"></svg></div></div>`;
   requestAnimationFrame(drawLines);
 }
@@ -346,7 +383,7 @@ function drawLines(){const box=$('ftin');if(!box)return;const svg=$('ftsvg'),S=D
 function card(hid,h,hits){
   const mem=h.mem.map(id=>{const s=D.sims[id];return `<button class="sim${hits&&hits.has(id)?' hit':''}" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><span>${esc(s.n)}<small>${esc([s.en,sub(s)].filter(Boolean).join(' · '))}</small></span></button>`}).join('');
   const long=h.d.length>90;
-  return `<article class="hh"><h3>${esc(h.n)}</h3><div class="meta">${h.lot?`<span>住址：${esc(h.lot)}</span>`:''}<span>家庭资金 <b>§${h.money.toLocaleString()}</b></span><span>${h.mem.length} 位成员</span></div>${h.d?`<p class="desc${long?' clip':''}">${esc(h.d)}</p>${long?'<button class="more">展开全文</button>':''}`:''}<div class="mem">${mem}</div></article>`;
+  return `<article class="hh"><h3>${esc(h.n)}</h3><div class="meta">${h.lot?`<span>${T('住址：','Lot: ')}${esc(h.lot)}</span>`:''}<span>${T('家庭资金','Funds')} <b>§${h.money.toLocaleString()}</b></span><span>${T(h.mem.length+' 位成员',h.mem.length+(h.mem.length===1?' member':' members'))}</span></div>${h.d?`<p class="desc${long?' clip':''}">${esc(h.d)}</p>${long?`<button class="more">${T('展开全文','Read more')}</button>`:''}`:''}<div class="mem">${mem}</div></article>`;
 }
 
 function nd(id,me){const s=D.sims[id];if(!s)return'';return `<button class="nd${me?' me':''}" data-id="${id}"><span class="av ${avc(s)}">${ini(s)}</span><b>${esc(s.n)}</b>${s.en?`<small>${esc(s.en)}</small>`:''}</button>`}
@@ -356,33 +393,33 @@ function tree(id){const s=D.sims[id];const P=x=>x&&D.sims[x];
   const kids=s.c.filter(P);const gk=[...new Set(kids.flatMap(k=>D.sims[k].c))].filter(P);
   const rows=[];
   const gen=(lab,ids)=>`<div class="gl">${lab}</div><div class="gen">${ids}</div>`;
-  if(gp.length)rows.push(gen('祖父母 · 外祖父母',gp.map(x=>nd(x)).join('')));
-  if(par.length)rows.push(gen('父母',par.length==2?`<span class="pair">${nd(par[0])}<i>♥</i>${nd(par[1])}</span>`:nd(par[0])));
+  if(gp.length)rows.push(gen(T('祖父母 · 外祖父母','Grandparents'),gp.map(x=>nd(x)).join('')));
+  if(par.length)rows.push(gen(T('父母','Parents'),par.length==2?`<span class="pair">${nd(par[0])}<i>♥</i>${nd(par[1])}</span>`:nd(par[0])));
   const mid=(s.sp_&&P(s.sp_)?`<span class="pair">${nd(id,1)}<i>♥</i>${nd(s.sp_)}</span>`:nd(id,1))+s.sib.filter(P).map(x=>nd(x)).join('');
-  rows.push(gen(s.sib.length?'本人 · 配偶 · 兄弟姐妹':(s.sp_?'本人 · 配偶':'本人'),mid));
-  if(kids.length)rows.push(gen('子女',kids.map(x=>nd(x)).join('')));
-  if(gk.length)rows.push(gen('孙辈',gk.map(x=>nd(x)).join('')));
+  rows.push(gen(s.sib.length?T('本人 · 配偶 · 兄弟姐妹','Self · Spouse · Siblings'):(s.sp_?T('本人 · 配偶','Self · Spouse'):T('本人','Self')),mid));
+  if(kids.length)rows.push(gen(T('子女','Children'),kids.map(x=>nd(x)).join('')));
+  if(gk.length)rows.push(gen(T('孙辈','Grandchildren'),gk.map(x=>nd(x)).join('')));
   if(rows.length<2)return'';
-  return `<h4>家谱</h4><div class="tree">${rows.join('<div class="vl"></div>')}</div>`}
+  return `<h4>${T('家谱','Family tree')}</h4><div class="tree">${rows.join('<div class="vl"></div>')}</div>`}
 function lk(id){const s=D.sims[id];return s?`<button class="lk" data-id="${id}">${esc(s.n)}</button>`:''}
 
 function open(id){
   const s=D.sims[id];if(!s)return;const h=D.hh[s.h]||{};
   const w=D.worlds.find(w=>w.id===h.w);
   $('dAv').className='av '+avc(s);$('dAv').innerHTML=ini(s);
-  $('dName').textContent=s.n;$('dEn').textContent=s.en?s.en+' ↗':'';if(s.wk)$('dEn').href='https://sims.fandom.com/wiki/'+encodeURIComponent(s.wk);else $('dEn').removeAttribute('href');
-  $('dSub').textContent=[sub(s),h.n||'',w&&w.id!=='none'?w.name:''].filter(Boolean).join(' · ');
-  const rows=[['配偶',[s.sp_]],['母亲',[s.m]],['父亲',[s.p]],['未婚夫妻',[s.fi&&s.fi!==s.sp_?s.fi:null]],['恋人',(s.lv||[]).filter(x=>x!==s.fi)],['兄弟姐妹',s.sib],['子女',s.c],['前任',s.ex||[]],['暧昧',s.cr||[]],['不和',s.en_||[]],['同住家人',(h.mem||[]).filter(x=>x!==id&&x!==s.sp_&&x!==s.m&&x!==s.p&&!s.sib.includes(x)&&!s.c.includes(x)&&!(s.lv||[]).includes(x))]]
+  $('dName').textContent=s.n;$('dEn').textContent=L==='en'?(s.wk?'The Sims Wiki ↗':''):(s.en?s.en+' ↗':'');if(s.wk)$('dEn').href='https://sims.fandom.com/wiki/'+encodeURIComponent(s.wk);else $('dEn').removeAttribute('href');
+  $('dSub').textContent=[L==='en'&&s.zn!==s.n?s.zn:'',sub(s),h.n||'',w&&w.id!=='none'?w.name:''].filter(Boolean).join(' · ');
+  const rows=[[T('配偶','Spouse'),[s.sp_]],[T('母亲','Mother'),[s.m]],[T('父亲','Father'),[s.p]],[T('未婚夫妻','Fiancé(e)'),[s.fi&&s.fi!==s.sp_?s.fi:null]],[T('恋人','Partner'),(s.lv||[]).filter(x=>x!==s.fi)],[T('兄弟姐妹','Siblings'),s.sib],[T('子女','Children'),s.c],[T('前任','Exes'),s.ex||[]],[T('暧昧','Romantic interest'),s.cr||[]],[T('不和','Dislikes'),s.en_||[]],[T('同住家人','Housemates'),(h.mem||[]).filter(x=>x!==id&&x!==s.sp_&&x!==s.m&&x!==s.p&&!s.sib.includes(x)&&!s.c.includes(x)&&!(s.lv||[]).includes(x))]]
     .map(([k,ids])=>[k,ids.filter(Boolean).map(lk).filter(Boolean)]).filter(r=>r[1].length);
   $('dBody').innerHTML=
-    `<h4>特征</h4><div class="tags">${s.t.length?s.t.map(t=>`<span class="tag t">${esc(t)}</span>`).join(''):'<span class="tag">未识别</span>'}</div>`+
-    (s.oc?`<h4>特殊身份</h4><div class="tags">${s.oc.map(t=>`<span class="tag o">${esc(t)}</span>`).join('')}</div>${s.lore?`<p class="lore">${esc(s.lore)}</p>`:''}`:'')+
-    `<h4>职业与抱负</h4><div class="tags">${(s.job||[]).map(j=>`<span class="tag j">${esc(j[0])}${j[1]?`<small>${j[1]} 级</small>`:''}</span>`).join('')||'<span class="tag">无职业</span>'}${s.asp?`<span class="tag">抱负：${esc(s.asp[0])}${s.asp[1]?`<small>${esc(s.asp[1])}</small>`:''}</span>`:''}</div>`+
-    (s.sk?`<h4>初始技能</h4><div class="sks">${s.sk.map(k=>`<div class="skr"><span>${esc(k[0])}</span><i><b style="width:${k[1]/k[2]*100}%"></b></i><span>${k[1]}/${k[2]}</span></div>`).join('')}</div>`:'')+
-    `<h4>基本信息</h4><div class="tags">${[s.a,pet(s)?s.sp:sexT(s),h.lot?'住在'+h.lot:''].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`+
-    tree(id)+(rows.length?`<h4>家人</h4><dl class="rel">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v.join('')}</dd>`).join('')}</dl>`:'')+
-    (h.d?`<h4>家庭简介</h4><p class="desc">${esc(h.d)}</p>`:'')+
-    (s.wk?`<h4>更多资料</h4><a class="wk" href="https://sims.fandom.com/wiki/${encodeURIComponent(s.wk)}" target="_blank" rel="noopener">在 The Sims Wiki 查看 ${esc(s.en)}</a>`:'');
+    `<h4>${T('特征','Traits')}</h4><div class="tags">${s.t.length?s.t.map(t=>`<span class="tag t">${esc(t)}</span>`).join(''):`<span class="tag">${T('未识别','Unknown')}</span>`}</div>`+
+    (s.oc?`<h4>${T('特殊身份','Special state')}</h4><div class="tags">${s.oc.map(t=>`<span class="tag o">${esc(t)}</span>`).join('')}</div>${s.lore?`<p class="lore">${esc(s.lore)}</p>`:''}`:'')+
+    `<h4>${T('职业与抱负','Career and aspiration')}</h4><div class="tags">${(s.job||[]).map(j=>`<span class="tag j">${esc(j[0])}${j[1]?`<small>${T(j[1]+' 级','level '+j[1])}</small>`:''}</span>`).join('')||`<span class="tag">${T('无职业','No career')}</span>`}${s.asp?`<span class="tag">${T('抱负：','Aspiration: ')}${esc(s.asp[0])}${s.asp[1]?`<small>${esc(s.asp[1])}</small>`:''}</span>`:''}</div>`+
+    (s.sk?`<h4>${T('初始技能','Starting skills')}</h4><div class="sks">${s.sk.map(k=>`<div class="skr"><span>${esc(k[0])}</span><i><b style="width:${k[1]/k[2]*100}%"></b></i><span>${k[1]}/${k[2]}</span></div>`).join('')}</div>`:'')+
+    `<h4>${T('基本信息','Basics')}</h4><div class="tags">${[s.a,pet(s)?s.sp:sexT(s),h.lot?T('住在'+h.lot,'Lives at '+h.lot):''].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`+
+    tree(id)+(rows.length?`<h4>${T('家人','Family')}</h4><dl class="rel">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v.join('')}</dd>`).join('')}</dl>`:'')+
+    (h.d?`<h4>${T('家庭简介','Household bio')}</h4><p class="desc">${esc(h.d)}</p>`:'')+
+    (s.wk?`<h4>${T('更多资料','More')}</h4><a class="wk" href="https://sims.fandom.com/wiki/${encodeURIComponent(s.wk)}" target="_blank" rel="noopener">${T('在 The Sims Wiki 查看 '+esc(s.en),'View '+esc(s.wn)+' on The Sims Wiki')}</a>`:'');
   track('npc-open-sim','NPC图鉴：查看人物');
   if(!$('dlg').open)$('dlg').showModal();
   $('dBody').scrollTop=0;
