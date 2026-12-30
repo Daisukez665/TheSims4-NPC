@@ -218,6 +218,8 @@ let D,W='all',V='families',SORT=['w',1],FAM=null,COMPS=null;
 let L=(()=>{let v=null;const q=new URLSearchParams(location.search).get('lang');if(q){v=q;try{localStorage.setItem('lang',q.toLowerCase().startsWith('zh')?'zh':'en')}catch(e){}}else{try{v=localStorage.getItem('lang')}catch(e){}}if(v)return v.toLowerCase().startsWith('zh')?'zh':'en';return (navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en'})();
 const T=(z,e)=>L==='en'?e:z;
 document.documentElement.lang=T('zh-CN','en');
+function oriTags(o){const f=new Set(o.split(' '));const who=(m,w)=>{const l=[f.has(m)&&T('男','Men'),f.has(w)&&T('女','Women')].filter(Boolean);return l.length?l.join(T('、',', ')):T('无','None')};
+  return [T('浪漫：','Romance: ')+who('rm','rf'),T('嘿咻兴趣：','WooHoo: ')+who('wm','wf'),f.has('x')?T('探索中','Exploring'):f.has('n')?T('未探索','Not exploring'):''].filter(Boolean)}
 const AO={'老年':0,'成年':1,'青年':2,'青少年':3,'儿童':4,'幼儿':5,'婴儿':6,'新生儿':7,'':8};
 const pet=s=>!s.hu;
 const ini=s=>esc([...s.f||s.n][0]||'?')+(s.img?`<img src="${esc(s.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'');
@@ -416,6 +418,7 @@ function open(id){
     (s.oc?`<h4>${T('特殊身份','Special state')}</h4><div class="tags">${s.oc.map(t=>`<span class="tag o">${esc(t)}</span>`).join('')}</div>${s.lore?`<p class="lore">${esc(s.lore)}</p>`:''}`:'')+
     `<h4>${T('职业与抱负','Career and aspiration')}</h4><div class="tags">${(s.job||[]).map(j=>`<span class="tag j">${esc(j[0])}${j[1]?`<small>${T(j[1]+' 级','level '+j[1])}</small>`:''}</span>`).join('')||`<span class="tag">${T('无职业','No career')}</span>`}${s.asp?`<span class="tag">${T('抱负：','Aspiration: ')}${esc(s.asp[0])}${s.asp[1]?`<small>${esc(s.asp[1])}</small>`:''}</span>`:''}</div>`+
     (s.sk?`<h4>${T('初始技能','Starting skills')}</h4><div class="sks">${s.sk.map(k=>`<div class="skr"><span>${esc(k[0])}</span><i><b style="width:${k[1]/k[2]*100}%"></b></i><span>${k[1]}/${k[2]}</span></div>`).join('')}</div>`:'')+
+    (s.or?`<h4>${T('性取向','Sexual orientation')}</h4><div class="tags">${oriTags(s.or).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:'')+
     `<h4>${T('基本信息','Basics')}</h4><div class="tags">${[s.a,pet(s)?s.sp:sexT(s),h.lot?T('住在'+h.lot,'Lives at '+h.lot):''].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`+
     tree(id)+(rows.length?`<h4>${T('家人','Family')}</h4><dl class="rel">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v.join('')}</dd>`).join('')}</dl>`:'')+
     (h.d?`<h4>${T('家庭简介','Household bio')}</h4><p class="desc">${esc(h.d)}</p>`:'')+
